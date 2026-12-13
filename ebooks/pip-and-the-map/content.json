@@ -1,0 +1,136 @@
+{
+  "title": "Pip and the Map",
+  "age_range": "4-6",
+  "category": "Reading",
+  "topic": "Short a sounds",
+  "summary": "Join Pip the Fox in three tiny stories full of short a words like map, hat and van. Read along, play sound games and earn a Super Reader certificate.",
+  "learning_objectives": [
+    "Read and blend short a words such as map, hat and van",
+    "Spot the short a sound at the start and middle of words",
+    "Read simple sentences with a few tricky words"
+  ],
+  "pip": {
+    "welcome": "Hi! I'm Pip the Fox. Let's learn to read together!",
+    "sound": "Say each word out loud with me!",
+    "puzzle": "Can you help me solve these?"
+  },
+  "phonics": {
+    "focus": "Short a (the a sound in cat)",
+    "target_words": [
+      "cat",
+      "map",
+      "bag",
+      "hat",
+      "mat",
+      "van",
+      "pan",
+      "jam",
+      "ham",
+      "fan",
+      "nap",
+      "tap",
+      "ran",
+      "sat",
+      "can",
+      "had",
+      "glad",
+      "Dad"
+    ],
+    "sight_words": [
+      "Pip",
+      "fox",
+      "the",
+      "is",
+      "a",
+      "has",
+      "to",
+      "in",
+      "on",
+      "and",
+      "see"
+    ],
+    "tip": "Say each sound, then blend them together: m-a-p, map. Point under each letter as your child reads. Praise every try, just like Pip learns a little more in every book."
+  },
+  "stories": [
+    {
+      "title": "Pip Has a Map",
+      "text": "Pip is a fox.\nPip has a map.\n\nThe map is in a bag.\nPip taps the bag.\nTap, tap, tap!\n\nPip can see a hat.\nThe hat is on a mat.\nPip sat on the mat."
+    },
+    {
+      "title": "Pip and the Van",
+      "text": "Pip has a van.\nThe van is tan.\n\nPip and Dad ran to the van.\nDad can pat the van.\nPat, pat, pat!\n\nPip sat in the van.\nDad can fan Pip.\nPip had a nap."
+    },
+    {
+      "title": "Pip and the Jam",
+      "text": "Pip has a pan.\nPip has jam and ham.\n\nPip can fan the pan.\nFan, fan, fan!\n\nPip had jam and ham.\nPip is glad."
+    }
+  ],
+  "science_explanations": [],
+  "activities": [
+    {
+      "title": "Short a Sound Hunt",
+      "materials": [
+        "A grown-up helper",
+        "A bag or basket"
+      ],
+      "steps": [
+        "Say the word map. Stretch it out: m-a-p.",
+        "Walk around your home with your grown-up and look for things with the short a sound, like a hat, a bag, a pan or a mat.",
+        "Put safe things in your basket. For things that are too big, just point and say the word.",
+        "At the end, say all the words together. Which one would Pip like best?"
+      ],
+      "safety_note": "Stay with your grown-up. Leave anything sharp, hot or breakable where it is."
+    },
+    {
+      "title": "Dough Word Mat",
+      "materials": [
+        "Play dough",
+        "A tray or mat",
+        "A grown-up helper"
+      ],
+      "steps": [
+        "Roll the dough into three small balls on the tray.",
+        "Say the word map slowly: m-a-p. Press one ball down for each sound.",
+        "Try the words cat, hat and van too.",
+        "Squish the balls and make a new word."
+      ],
+      "safety_note": "Play dough is not food. Wash hands before and after."
+    }
+  ],
+  "puzzles": [
+    {
+      "title": "Which Word Rhymes?",
+      "instructions": "Read each question with a grown-up. Say the answer out loud.",
+      "questions": [
+        "Which word rhymes with cat: hat, dog or sun?",
+        "Which word rhymes with map: tap, pig or log?",
+        "Which word rhymes with van: pan, bed or cup?"
+      ],
+      "answers": [
+        "hat",
+        "tap",
+        "pan"
+      ]
+    },
+    {
+      "title": "Count and Read",
+      "instructions": "Count the things in each sentence. Say the number.",
+      "questions": [
+        "Pip has 3 hats. Dad has 2 hats. How many hats are there?",
+        "Pip has a van. Dad has a van. How many vans are there?",
+        "A cat sat on a mat. 2 more cats sat on the mat. How many cats are on the mat?"
+      ],
+      "answers": [
+        "5",
+        "2",
+        "3"
+      ]
+    }
+  ],
+  "certificate": {
+    "heading": "Super Reader Certificate",
+    "text": "This certificate is proudly given to a Super Reader who read short a words with Pip, finished every story and tried every game."
+  },
+  "generated_by": "Sample content written by hand to test the pipeline. Review before publishing.",
+  "page_count": 11
+}

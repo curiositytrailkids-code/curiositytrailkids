@@ -1,0 +1,14 @@
+{
+  "ebooks": [
+    {
+      "slug": "pip-and-the-map",
+      "title": "Pip and the Map",
+      "age_range": "4-6",
+      "category": "Reading",
+      "topic": "Short a sounds",
+      "summary": "Join Pip the Fox in three tiny stories full of short a words like map, hat and van. Read along, play sound games and earn a Super Reader certificate.",
+      "pages": 11,
+      "pdf": "ebooks/pip-and-the-map/Pip_and_the_Map.pdf"
+    }
+  ]
+}

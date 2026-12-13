@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Curiosity Trail Kids mark">
+  <circle cx="32" cy="32" r="30" fill="#ffd91a" stroke="#14285a" stroke-width="3"/>
+  <path d="M14 44 C 22 30, 30 46, 36 34 S 46 22, 48 18" fill="none" stroke="#14285a" stroke-width="3.5" stroke-dasharray="2 6" stroke-linecap="round"/>
+  <circle cx="14" cy="44" r="3.5" fill="#14285a"/>
+  <polygon points="48,9 50.4,14.6 56.4,15 51.8,18.9 53.3,24.8 48,21.6 42.7,24.8 44.2,18.9 39.6,15 45.6,14.6" fill="#e8452c" stroke="#14285a" stroke-width="1.6" stroke-linejoin="round"/>
+</svg>

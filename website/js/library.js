@@ -1,0 +1,75 @@
+// Loads ebooks/library.json and renders cards. Uses relative paths so the site
+// works both at <user>.github.io/ and <user>.github.io/<repo>/.
+(function () {
+  function card(book) {
+    var el = document.createElement("article");
+    el.className = "card";
+
+    var thumb = document.createElement("div");
+    thumb.className = "thumb";
+    thumb.textContent = book.title;
+
+    var body = document.createElement("div");
+    body.className = "body";
+
+    var h3 = document.createElement("h3");
+    h3.textContent = book.title;
+
+    var meta = document.createElement("div");
+    meta.className = "meta";
+    meta.textContent = (book.pages ? book.pages + " pages · " : "") + "Ages " + book.age_range + " · " + book.topic;
+
+    var p = document.createElement("p");
+    p.textContent = book.summary;
+    p.style.margin = "0";
+
+    var a = document.createElement("a");
+    a.className = "button";
+    a.href = book.pdf;
+    a.setAttribute("download", "");
+    a.textContent = "Free PDF download";
+
+    body.append(h3, meta, p, a);
+    el.append(thumb, body);
+    return el;
+  }
+
+  function render(container, books) {
+    container.textContent = "";
+    if (!books.length) {
+      var empty = document.createElement("p");
+      empty.className = "empty";
+      empty.textContent = "No ebooks match yet. Check back soon!";
+      container.appendChild(empty);
+      return;
+    }
+    books.forEach(function (b) { container.appendChild(card(b)); });
+  }
+
+  fetch("ebooks/library.json")
+    .then(function (r) { return r.json(); })
+    .then(function (lib) {
+      var books = lib.ebooks || [];
+
+      var featured = document.getElementById("featured");
+      if (featured) render(featured, books.slice(0, 3));
+
+      var list = document.getElementById("library-list");
+      if (list) {
+        render(list, books);
+        document.querySelectorAll(".filters button").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            document.querySelectorAll(".filters button").forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+            btn.setAttribute("aria-pressed", "true");
+            var cat = btn.dataset.cat;
+            render(list, cat ? books.filter(function (b) { return b.category === cat; }) : books);
+          });
+        });
+      }
+    })
+    .catch(function () {
+      document.querySelectorAll("#featured, #library-list").forEach(function (c) {
+        c.textContent = "The library could not be loaded right now.";
+      });
+    });
+})();
