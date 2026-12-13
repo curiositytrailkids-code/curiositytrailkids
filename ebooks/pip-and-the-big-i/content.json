@@ -1,0 +1,144 @@
+{
+  "title": "Pip and the Big i",
+  "age_range": "4-6",
+  "category": "Reading",
+  "topic": "Short i sounds and tracing the letter i",
+  "summary": "Join Pip the Fox in three tiny stories full of short i words like dig, pig and big. Read along, trace the letter i with your finger and earn a Super Reader certificate.",
+  "learning_objectives": [
+    "Read and blend short i words such as dig, pig and big",
+    "Spot the short i sound in the middle of words",
+    "Trace and write the letter i with a dip and a dot"
+  ],
+  "pip": {
+    "welcome": "Hi! I'm Pip the Fox. Let's read and write the letter i!",
+    "sound": "Say each word out loud with me!",
+    "puzzle": "Can you help me solve these?"
+  },
+  "phonics": {
+    "focus": "Short i (the i sound in pig)",
+    "target_words": [
+      "Pip",
+      "dig",
+      "digs",
+      "pit",
+      "hit",
+      "hits",
+      "tin",
+      "big",
+      "lid",
+      "pin",
+      "did",
+      "it",
+      "lift",
+      "pig",
+      "wig",
+      "grin",
+      "jig",
+      "sit",
+      "sits",
+      "dip",
+      "dot",
+      "zip",
+      "fix",
+      "bin",
+      "rip",
+      "mix"
+    ],
+    "sight_words": [
+      "Pip",
+      "fox",
+      "the",
+      "is",
+      "a",
+      "has",
+      "to",
+      "in",
+      "on",
+      "and",
+      "see",
+      "can"
+    ],
+    "tip": "Say each sound, then blend them together: p-i-g, pig. Point under each letter as your child reads. To write i, start at the top, make a short line down, then lift and add a dot. Praise every try, just like Pip learns a little more in every book."
+  },
+  "stories": [
+    {
+      "title": "Pip Digs a Pit",
+      "text": "Pip can dig.\nPip digs a pit.\n\nPip digs and digs.\nPip hits a tin!\nIt is a big tin.\n\nPip can lift the lid.\nIn it is a pin.\nPip did it!"
+    },
+    {
+      "title": "Pip and the Pig",
+      "text": "Pip can see a pig.\nThe pig is big.\n\nThe pig has a wig.\nIt is a big wig.\nPip can grin.\n\nThe pig can sit.\nPip and the pig did a jig!"
+    },
+    {
+      "title": "Pip Can Write i",
+      "text": "Pip sits in a pit.\nPip did a dip.\n\nPip did a dot.\nPip did a dip and a dot.\nIt is a big i!\n\nPip can see it.\nPip did it!\nPip can grin."
+    }
+  ],
+  "science_explanations": [],
+  "activities": [
+    {
+      "title": "Trace the i in a Tray",
+      "materials": [
+        "A shallow tray",
+        "A thin layer of flour or sand",
+        "A grown-up helper"
+      ],
+      "steps": [
+        "Ask your grown-up to spread a thin layer of flour or sand in the tray.",
+        "Use one finger to draw a short line down. That is the dip.",
+        "Lift your finger. Tap a dot on top. That is the dot.",
+        "Say it as you write: dip, dot, i! Smooth the tray and try again.",
+        "Now trace the i on the workbook page with a pencil or on an iPad."
+      ],
+      "safety_note": "Flour and sand are not food, so keep them away from your mouth. A grown-up should set up the tray. Wash hands after."
+    },
+    {
+      "title": "Short i Sound Hunt",
+      "materials": [
+        "A grown-up helper",
+        "A bag or basket"
+      ],
+      "steps": [
+        "Say the word pig. Stretch it out: p-i-g.",
+        "Walk around your home with your grown-up and look for things with the short i sound, like a bin, a lid, a tin or a zip.",
+        "Put safe things in your basket. For big things, just point and say the word.",
+        "At the end, say all the words together. Which one would Pip like best?"
+      ],
+      "safety_note": "Stay with your grown-up. Leave anything sharp, hot or breakable where it is."
+    }
+  ],
+  "puzzles": [
+    {
+      "title": "Which Word Rhymes?",
+      "instructions": "Read each question with a grown-up. Say the answer out loud.",
+      "questions": [
+        "Which word rhymes with pig: wig, cat or sun?",
+        "Which word rhymes with pin: tin, cup or hen?",
+        "Which word rhymes with dig: big, bus or map?"
+      ],
+      "answers": [
+        "wig",
+        "tin",
+        "big"
+      ]
+    },
+    {
+      "title": "Count and Read",
+      "instructions": "Count the things in each sentence. Say the number.",
+      "questions": [
+        "Pip has 3 tins. Dad has 3 tins. How many tins are there?",
+        "Pip can see 2 pigs. Then 3 more pigs come. How many pigs are there?",
+        "1 pig has a wig. 2 more pigs get wigs. How many wigs are there?"
+      ],
+      "answers": [
+        "6",
+        "5",
+        "3"
+      ]
+    }
+  ],
+  "certificate": {
+    "heading": "Super Reader Certificate",
+    "text": "This certificate is proudly given to a Super Reader who read and traced short i words with Pip, finished every story and tried every game."
+  }
+}
