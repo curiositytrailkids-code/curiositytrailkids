@@ -19,6 +19,16 @@
       "summary": "Join Pip the Fox in three tiny stories full of short a words like map, hat and van. Read along, play sound games and earn a Super Reader certificate.",
       "pages": 11,
       "pdf": "ebooks/pip-and-the-map/Pip_and_the_Map.pdf"
+    },
+    {
+      "slug": "pip-and-the-secret-of-the-whispering-woods",
+      "title": "Pip and the Secret of the Whispering Woods",
+      "age_range": "7-9",
+      "category": "Adventures",
+      "topic": "Mystery, courage and curiosity",
+      "summary": "Pip and Luna the Rabbit follow three clues into the Whispering Woods to find out why the forest is making strange sounds. A short chapter mystery about noticing details.",
+      "pages": 10,
+      "pdf": "ebooks/pip-and-the-secret-of-the-whispering-woods/Pip_and_the_Secret_of_the_Whispering_Woods.pdf"
     }
   ]
 }
