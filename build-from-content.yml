@@ -1,0 +1,78 @@
+name: Build PDF from content.json
+
+# Manual only. Use it after you add ebooks/<slug>/content.json (written in Claude chat).
+# It builds the PDF, updates the library and opens a draft pull request. It never publishes.
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: Folder name under ebooks/ (for example pip-and-the-hat)
+        required: true
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Check the slug and the content
+        env:
+          SLUG: ${{ inputs.slug }}
+        run: |
+          if ! echo "$SLUG" | grep -Eq '^[a-z0-9]+(-[a-z0-9]+)*$'; then
+            echo "Slug must be lowercase letters, numbers and hyphens only"; exit 1
+          fi
+          test -f "ebooks/$SLUG/content.json" || { echo "ebooks/$SLUG/content.json not found on main"; exit 1; }
+          python - <<'PY'
+          import os, sys
+          sys.path.insert(0, "scripts")
+          from common import load_json, validate_content, EBOOKS_DIR
+          data = load_json(EBOOKS_DIR / os.environ["SLUG"] / "content.json")
+          problems = validate_content(data)
+          if problems:
+              print("\n".join(problems)); sys.exit(1)
+          print("content.json is valid")
+          PY
+
+      - name: Build PDF and update library
+        env:
+          SLUG: ${{ inputs.slug }}
+        run: |
+          python scripts/build_pdf.py --slug "$SLUG"
+          python scripts/update_library.py
+
+      - name: Open draft pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SLUG: ${{ inputs.slug }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          BRANCH="draft/${SLUG}-${GITHUB_RUN_NUMBER}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add ebooks
+          git commit -m "Build PDF: $SLUG"
+          git push origin "$BRANCH"
+          {
+            echo "PDF built from the content.json written in Claude chat. **Not published until you merge.**"
+            echo
+            echo "Built by [this run]($RUN_URL)."
+            echo
+            cat content/review_checklist.md
+          } > pr_body.md
+          gh pr create --draft --base main --head "$BRANCH" \
+            --title "Draft ebook: $SLUG" --body-file pr_body.md
