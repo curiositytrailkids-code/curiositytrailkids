@@ -1,6 +1,16 @@
 {
   "ebooks": [
     {
+      "slug": "pip-and-the-little-blue-bird",
+      "title": "Pip and the Little Blue Bird",
+      "age_range": "3",
+      "category": "Reading",
+      "topic": "First words, colours and friendship",
+      "summary": "Pip the Fox helps a little blue bird find its way home. A cosy picture story with colours, animal sounds and lots of words to say out loud.",
+      "pages": 10,
+      "pdf": "ebooks/pip-and-the-little-blue-bird/Pip_and_the_Little_Blue_Bird.pdf"
+    },
+    {
       "slug": "pip-and-the-map",
       "title": "Pip and the Map",
       "age_range": "4-6",
