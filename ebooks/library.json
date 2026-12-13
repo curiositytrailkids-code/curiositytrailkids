@@ -21,6 +21,16 @@
       "pdf": "ebooks/pip-and-the-map/Pip_and_the_Map.pdf"
     },
     {
+      "slug": "pip-and-the-missing-star-signal",
+      "title": "Pip and the Missing Star Signal",
+      "age_range": "10-13",
+      "category": "Explore",
+      "topic": "Mystery, science and problem-solving",
+      "summary": "The light on Starwatch Hill has gone dark. Pip and his cousin Rowan use evidence, an experiment and a little science to find out why. A short mystery about solar power and how to solve problems.",
+      "pages": 11,
+      "pdf": "ebooks/pip-and-the-missing-star-signal/Pip_and_the_Missing_Star_Signal.pdf"
+    },
+    {
       "slug": "pip-and-the-secret-of-the-whispering-woods",
       "title": "Pip and the Secret of the Whispering Woods",
       "age_range": "7-9",
