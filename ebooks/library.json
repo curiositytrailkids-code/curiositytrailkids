@@ -1,6 +1,16 @@
 {
   "ebooks": [
     {
+      "slug": "pip-and-the-big-i",
+      "title": "Pip and the Big i",
+      "age_range": "4-6",
+      "category": "Reading",
+      "topic": "Short i sounds and tracing the letter i",
+      "summary": "Join Pip the Fox in three tiny stories full of short i words like dig, pig and big. Read along, trace the letter i with your finger and earn a Super Reader certificate.",
+      "pages": 12,
+      "pdf": "ebooks/pip-and-the-big-i/Pip_and_the_Big_i.pdf"
+    },
+    {
       "slug": "pip-and-the-little-blue-bird",
       "title": "Pip and the Little Blue Bird",
       "age_range": "3",

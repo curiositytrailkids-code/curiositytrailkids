@@ -17,12 +17,46 @@
   "phonics": {
     "focus": "Short i (the i sound in pig)",
     "target_words": [
-      "Pip", "dig", "digs", "pit", "hit", "hits", "tin", "big", "lid", "pin",
-      "did", "it", "lift", "pig", "wig", "grin", "jig", "sit", "sits", "dip",
-      "dot", "zip", "fix", "bin", "rip", "mix"
+      "Pip",
+      "dig",
+      "digs",
+      "pit",
+      "hit",
+      "hits",
+      "tin",
+      "big",
+      "lid",
+      "pin",
+      "did",
+      "it",
+      "lift",
+      "pig",
+      "wig",
+      "grin",
+      "jig",
+      "sit",
+      "sits",
+      "dip",
+      "dot",
+      "zip",
+      "fix",
+      "bin",
+      "rip",
+      "mix"
     ],
     "sight_words": [
-      "Pip", "fox", "the", "is", "a", "has", "to", "in", "on", "and", "see", "can"
+      "Pip",
+      "fox",
+      "the",
+      "is",
+      "a",
+      "has",
+      "to",
+      "in",
+      "on",
+      "and",
+      "see",
+      "can"
     ],
     "tip": "Say each sound, then blend them together: p-i-g, pig. Point under each letter as your child reads. To write i, start at the top, make a short line down, then lift and add a dot. Praise every try, just like Pip learns a little more in every book."
   },
@@ -44,7 +78,11 @@
   "activities": [
     {
       "title": "Trace the i in a Tray",
-      "materials": ["A shallow tray", "A thin layer of flour or sand", "A grown-up helper"],
+      "materials": [
+        "A shallow tray",
+        "A thin layer of flour or sand",
+        "A grown-up helper"
+      ],
       "steps": [
         "Ask your grown-up to spread a thin layer of flour or sand in the tray.",
         "Use one finger to draw a short line down. That is the dip.",
@@ -56,7 +94,10 @@
     },
     {
       "title": "Short i Sound Hunt",
-      "materials": ["A grown-up helper", "A bag or basket"],
+      "materials": [
+        "A grown-up helper",
+        "A bag or basket"
+      ],
       "steps": [
         "Say the word pig. Stretch it out: p-i-g.",
         "Walk around your home with your grown-up and look for things with the short i sound, like a bin, a lid, a tin or a zip.",
@@ -75,7 +116,11 @@
         "Which word rhymes with pin: tin, cup or hen?",
         "Which word rhymes with dig: big, bus or map?"
       ],
-      "answers": ["wig", "tin", "big"]
+      "answers": [
+        "wig",
+        "tin",
+        "big"
+      ]
     },
     {
       "title": "Count and Read",
@@ -85,11 +130,16 @@
         "Pip can see 2 pigs. Then 3 more pigs come. How many pigs are there?",
         "1 pig has a wig. 2 more pigs get wigs. How many wigs are there?"
       ],
-      "answers": ["6", "5", "3"]
+      "answers": [
+        "6",
+        "5",
+        "3"
+      ]
     }
   ],
   "certificate": {
     "heading": "Super Reader Certificate",
     "text": "This certificate is proudly given to a Super Reader who read and traced short i words with Pip, finished every story and tried every game."
-  }
+  },
+  "page_count": 12
 }
