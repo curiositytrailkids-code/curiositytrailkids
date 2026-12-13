@@ -9,6 +9,16 @@
       "summary": "Join Pip the Fox in three tiny stories full of short a words like map, hat and van. Read along, play sound games and earn a Super Reader certificate.",
       "pages": 11,
       "pdf": "ebooks/pip-and-the-map/Pip_and_the_Map.pdf"
+    },
+    {
+      "slug": "pip-and-the-map-2",
+      "title": "Pip and the Map 2",
+      "age_range": "4-6",
+      "category": "Reading",
+      "topic": "Short i sounds",
+      "summary": "Join Pip the Fox as he follows his trusty map on a short-i reading adventure! Children practice blending words like pit, pin, dig, and kit.",
+      "pages": 11,
+      "pdf": "ebooks/pip-and-the-map-2/Pip_and_the_Map_2.pdf"
     }
   ]
 }
