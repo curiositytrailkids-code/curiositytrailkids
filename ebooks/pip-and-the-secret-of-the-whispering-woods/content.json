@@ -1,0 +1,106 @@
+{
+  "title": "Pip and the Secret of the Whispering Woods",
+  "age_range": "7-9",
+  "category": "Adventures",
+  "topic": "Mystery, courage and curiosity",
+  "summary": "Pip and Luna the Rabbit follow three clues into the Whispering Woods to find out why the forest is making strange sounds. A short chapter mystery about noticing details.",
+  "learning_objectives": [
+    "Follow a mystery and spot the clues in a story",
+    "Notice small details and think about why things happen",
+    "Retell a story in your own words"
+  ],
+  "pip": {
+    "welcome": "Hi! I'm Pip. Ready to follow the clues?",
+    "sound": "Say each word, then find it in the story!",
+    "puzzle": "Think like a detective!"
+  },
+  "phonics": {
+    "focus": "Word power",
+    "section_title": "Word power",
+    "words_title": "Words to know",
+    "target_words": [
+      "whisper",
+      "clue",
+      "mystery",
+      "lantern",
+      "trail",
+      "rustle",
+      "stream",
+      "feather",
+      "firefly",
+      "hollow",
+      "moss",
+      "notice"
+    ],
+    "tip": "Read the story together one chapter at a time. Pause after each chapter and ask: What do you think will happen next? Which clue helped the most?"
+  },
+  "grown_up_tip": "Tip for grown-ups: read one chapter at a time, together or taking turns. Stop to ask what your child thinks will happen next. Answers are at the back.",
+  "check_understanding": "Ask your child to retell the mystery in three parts: the note, the clues and the secret. There are no wrong answers.",
+  "stories": [
+    {
+      "title": "Pip and the Secret of the Whispering Woods",
+      "text": "## Chapter 1: The Whisper\n\nNobody in Maplewood Forest liked going near the old Whispering Woods.\n\nThe trees made strange sounds at night, and sometimes tiny lights appeared between the branches.\n\nOne morning, Pip found a folded note outside his treehouse. It said:\n\n“Find the three clues. Discover why the forest is whispering.”\n\nPip called his friend Luna the Rabbit.\n\n“A mystery!” Luna said. “I'm coming!”\n\nThey packed a notebook, a snack and a small lantern. Then they followed the trail.\n\n## Chapter 2: Three Clues\n\nTheir first clue was beside a fallen tree. A small wooden sign read: LISTEN BEFORE YOU LOOK.\n\nPip and Luna stopped talking. They heard a soft rustling sound.\n\n“It's coming from over there!” whispered Luna.\n\nBehind a bush, they found a tiny stream flowing beneath the roots.\n\nTheir second clue was a blue feather. Their third clue was a strange pattern of glowing dots on the ground.\n\nPip wrote everything down.\n\n“Maybe the forest is trying to tell us something,” he said.\n\n## Chapter 3: The Secret\n\nAt the centre of the woods, they found a family of fireflies. Hundreds of them glowed between the branches.\n\nThe whispering sound came from the wind moving through a hollow tree. And the glowing dots? They were fireflies resting on the moss!\n\nLuna laughed. “The forest wasn't haunted. It was full of secrets!”\n\nPip looked around. “Sometimes, the best way to solve a mystery is to slow down and notice what is already there.”\n\nThey returned to Maplewood with a new story to tell. And from that day on, the Whispering Woods became everyone's favourite place to explore."
+    }
+  ],
+  "science_explanations": [
+    {
+      "title": "How do fireflies glow?",
+      "text": "Fireflies are small beetles. Their bodies make their own light through a chemical reaction called bioluminescence.\n\nFireflies flash their lights to talk to each other and to find friends.\n\nMany fireflies live in warm, damp places with long grass and trees, and they glow on summer nights."
+    }
+  ],
+  "activities": [
+    {
+      "title": "Draw the Clue Map",
+      "materials": [
+        "Paper",
+        "Pencils or crayons",
+        "A grown-up helper"
+      ],
+      "steps": [
+        "Draw Pip's treehouse at the start of your map.",
+        "Draw the three clues: the wooden sign, the blue feather and the glowing dots.",
+        "Draw the hollow tree and the fireflies in the middle of the woods.",
+        "Add arrows to show the way Pip and Luna walked."
+      ],
+      "safety_note": "Use blunt pencils or crayons. Ask a grown-up if you want to cut anything out."
+    },
+    {
+      "title": "Sound Detective",
+      "materials": [
+        "Paper",
+        "A pencil",
+        "A grown-up helper"
+      ],
+      "steps": [
+        "Sit quietly in a safe place for two minutes, outside or by an open window.",
+        "Listen carefully. Write or draw three different sounds you hear.",
+        "Guess what made each sound and why.",
+        "Share your list with a grown-up. Did they hear the same things?"
+      ],
+      "safety_note": "Stay where a grown-up can see you. Never wander into woods or fields alone to explore."
+    }
+  ],
+  "puzzles": [
+    {
+      "title": "Explorer Challenge",
+      "instructions": "Answer each question. Look back at the story to find the clues.",
+      "questions": [
+        "What made the whispering sound?",
+        "Which clue helped Pip find the fireflies?",
+        "What would you investigate if you explored a forest?",
+        "Write down three sounds you might hear in a forest."
+      ],
+      "answers": [
+        "The wind moving through a hollow tree.",
+        "The glowing dots on the ground. They were fireflies resting on the moss.",
+        "Answers will vary. Ask your child why they chose it.",
+        "Answers will vary. Ideas: rustling leaves, birds, a stream, an owl."
+      ]
+    }
+  ],
+  "certificate": {
+    "heading": "Super Detective Certificate",
+    "text": "This certificate is proudly given to a Super Detective who followed three clues, solved the mystery of the Whispering Woods and noticed the little things."
+  },
+  "page_count": 10
+}

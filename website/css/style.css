@@ -1,10 +1,12 @@
 :root {
-  --blue: #1e6fd9;
-  --navy: #14285a;
-  --yellow: #ffd91a;
-  --red: #e8452c;
+  --blue: #1e6fd9;      /* sky blue: activities */
+  --navy: #14285a;      /* trail navy: text and covers */
+  --yellow: #ffd91a;    /* sunshine: highlights */
+  --red: #e8452c;       /* fox red: stories (big text or shapes only with white) */
+  --green: #1f7a4d;     /* leaf green: nature and success */
+  --plum: #7b5ea7;      /* puzzle plum: puzzles */
   --white: #fff;
-  --cream: #fff8e8;
+  --cream: #fff8e8;     /* paper cream: page background */
   --muted: #4a5b78;
   --heavy: "Lilita One", "Arial Black", Impact, system-ui, sans-serif;
 }
@@ -13,7 +15,7 @@ body {
   margin: 0;
   font-family: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   color: var(--navy);
-  background: var(--blue);
+  background: var(--cream);
   line-height: 1.6;
 }
 a { color: var(--blue); }
@@ -26,13 +28,13 @@ header.site .container { display: flex; align-items: center; justify-content: sp
 nav a { margin-left: 16px; color: #fff; text-decoration: none; font-weight: 800; text-transform: uppercase; font-size: .9rem; }
 nav a:hover, nav a[aria-current="page"] { color: var(--yellow); }
 
-/* Doodle background on blue sections */
+/* Doodle background on navy sections (white text is 14:1 on navy) */
 .doodle {
-  background-color: var(--blue);
+  background-color: var(--navy);
   background-image:
-    radial-gradient(circle at 12% 20%, transparent 28px, rgba(255,255,255,.35) 29px, rgba(255,255,255,.35) 31px, transparent 32px),
-    radial-gradient(circle at 88% 70%, transparent 40px, rgba(255,255,255,.3) 41px, rgba(255,255,255,.3) 43px, transparent 44px),
-    radial-gradient(rgba(255,255,255,.18) 2px, transparent 2px);
+    radial-gradient(circle at 12% 20%, transparent 28px, rgba(255,255,255,.22) 29px, rgba(255,255,255,.22) 31px, transparent 32px),
+    radial-gradient(circle at 88% 70%, transparent 40px, rgba(255,217,26,.28) 41px, rgba(255,217,26,.28) 43px, transparent 44px),
+    radial-gradient(rgba(255,255,255,.12) 2px, transparent 2px);
   background-size: auto, auto, 28px 28px;
 }
 
@@ -47,7 +49,7 @@ nav a:hover, nav a[aria-current="page"] { color: var(--yellow); }
   color: #fff;
   -webkit-text-stroke: 2px var(--navy);
   paint-order: stroke fill;
-  text-shadow: 4px 4px 0 var(--navy);
+  text-shadow: 4px 4px 0 var(--blue);
 }
 .hero h1 em { font-style: normal; color: var(--yellow); }
 .hero p { font-size: 1.25rem; font-weight: 700; margin: 0 0 22px; }
@@ -80,6 +82,10 @@ section.panel .sticker { display: inline-block; background: var(--yellow); borde
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; }
 .card { color: var(--navy); background: #fff; border: 3px solid var(--navy); border-radius: 18px; overflow: hidden; box-shadow: 6px 6px 0 var(--navy); display: flex; flex-direction: column; }
 .card .thumb { background: var(--navy); color: var(--yellow); font-family: var(--heavy); text-transform: uppercase; height: 140px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 14px; font-size: 1.25rem; line-height: 1.15; border-bottom: 3px dashed var(--yellow); }
+/* Cards on navy sections get a white outline and sunshine shadow so navy covers stand out */
+.doodle .card { border-color: #fff; box-shadow: 6px 6px 0 var(--yellow); }
+/* Activity items (printables, workbooks) use sky blue with white text (4.9:1) */
+.card .thumb.activity { background: var(--blue); color: #fff; }
 .card .body { padding: 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
 .card h3 { margin: 0; font-size: 1.15rem; }
 .card .meta { color: var(--muted); font-size: .9rem; font-weight: 700; }
@@ -97,10 +103,11 @@ section.panel .sticker { display: inline-block; background: var(--yellow); borde
 footer.site { background: var(--navy); color: #dfe6f5; padding: 26px 0; font-size: .95rem; border-top: 4px dashed var(--yellow); }
 footer.site a { color: var(--yellow); }
 .empty { color: var(--muted); font-weight: 700; }
+.doodle .empty { color: #fff; }
 #featured, #library-list { color: #fff; font-weight: 700; }
 
 /* Pip the Fox */
 .hero-grid { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px; }
 .hero-text { flex: 1 1 340px; }
-.hero-pip { width: 240px; height: auto; flex: 0 0 auto; filter: drop-shadow(6px 6px 0 var(--navy)); }
+.hero-pip { width: 240px; height: auto; flex: 0 0 auto; filter: drop-shadow(6px 6px 0 var(--blue)); }
 .hero .tags { justify-content: center; }

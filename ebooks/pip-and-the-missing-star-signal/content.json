@@ -1,0 +1,104 @@
+{
+  "title": "Pip and the Missing Star Signal",
+  "age_range": "10-13",
+  "category": "Explore",
+  "topic": "Mystery, science and problem-solving",
+  "summary": "The light on Starwatch Hill has gone dark. Pip and his cousin Rowan use evidence, an experiment and a little science to find out why. A short mystery about solar power and how to solve problems.",
+  "learning_objectives": [
+    "Use evidence and testing to work out why something stopped working",
+    "Explain how a solar panel and a battery work together",
+    "Design a simple warning system and label its parts"
+  ],
+  "pip": {
+    "welcome": "Hi! I'm Pip. Let's solve a mystery with science!",
+    "sound": "Learn these words, then spot them in the story!",
+    "puzzle": "Think like a young scientist!"
+  },
+  "phonics": {
+    "focus": "Science words",
+    "section_title": "Word power",
+    "words_title": "Words to know",
+    "target_words": [
+      "observatory",
+      "telescope",
+      "signal",
+      "battery",
+      "cable",
+      "connector",
+      "solar panel",
+      "sensor",
+      "evidence",
+      "experiment"
+    ],
+    "tip": "Read together or let your child read alone, then talk about it. Ask: What clues did Pip and Rowan use? How did they test their idea? What would you build next?"
+  },
+  "grown_up_tip": "Tip for grown-ups: older readers can read this alone, then talk it through with you. Ask what evidence Pip and Rowan used and how they tested their idea. Answers are at the back.",
+  "check_understanding": "Ask your reader to explain, in their own words, how Pip and Rowan worked out what had gone wrong. There are no wrong answers.",
+  "stories": [
+    {
+      "title": "Pip and the Missing Star Signal",
+      "text": "## Chapter 1: A Message from the Hill\n\nAt 9:17 p.m., the lights on Starwatch Hill went dark. That was unusual.\n\nThe small observatory had been sending a signal to the town every evening for years. It was a simple tradition: one flash from the hill meant the telescope was ready for the night's sky. But tonight, nothing happened.\n\nPip was visiting his cousin Rowan, who loved astronomy and building gadgets.\n\n“Maybe the telescope broke,” Rowan suggested.\n\n“Or maybe the signal stopped for another reason,” said Pip.\n\nThey grabbed a notebook and headed towards the hill.\n\n## Chapter 2: The Evidence\n\nThe observatory door was open. Inside, the telescope was still working. The computer screen showed a warning: POWER SUPPLY INTERRUPTED.\n\nRowan checked the battery monitor. “The battery is almost empty,” he said. “But the log says it was fully charged yesterday.”\n\nPip noticed something else. A small cable had been disconnected.\n\n“Was this an accident?” Pip asked.\n\nThey followed the cable outside. It led to a solar panel covered in fallen leaves and branches.\n\n“Could the panel have stopped charging because it was covered?” Rowan asked.\n\n“Let's find out,” said Pip. “We have two clues, so we need to test both.”\n\n## Chapter 3: The Experiment\n\nThey cleared the leaves carefully. Then they checked the cable connector. It looked as though a strong gust of wind had pulled it from its socket.\n\n“So the problem wasn't one big failure,” said Pip. “It was two small problems happening together.”\n\nThey pushed the connector firmly back into place and waited.\n\n“It's dark, so the panel can't charge the battery tonight,” said Rowan. “But the battery still has a little power left. With the cable back in its socket, that should be enough.”\n\nA few minutes later, the observatory lights flickered on. Then came one bright flash from the hill. The town's star signal was back.\n\n## Chapter 4: A Bigger Question\n\nThe next morning, the sun rose over Starwatch Hill. Rowan checked the battery monitor again. The reading was climbing.\n\n“That's it,” he said. “With the leaves gone, the panel can collect sunlight again.”\n\nThen Rowan had a new idea. “What if we build a warning system that tells us when the solar panel needs cleaning or when the battery is running low?”\n\nPip opened his notebook. “We could test different sensors, record the readings and compare the results.”\n\nThey had solved one mystery. Now they had a new challenge. And this time, they would build something to stop it happening again."
+    }
+  ],
+  "science_explanations": [
+    {
+      "title": "How does a solar panel work?",
+      "text": "A solar panel is made of solar cells. When sunlight shines on a cell, it makes a small flow of electricity.\n\nThe panel sends that electricity to a battery, which stores it so it can be used later, like at night.\n\nAnything that blocks the sunlight, such as leaves, snow or dirt, means the panel makes less electricity."
+    }
+  ],
+  "activities": [
+    {
+      "title": "Design a Warning System",
+      "materials": [
+        "Paper",
+        "A pencil and ruler",
+        "Coloured pencils"
+      ],
+      "steps": [
+        "List two things the system should watch: the battery level and whether the panel is blocked.",
+        "Choose a sensor for each one, such as a battery-level meter and a light sensor.",
+        "Draw your system and label every part.",
+        "Decide how it will warn people: a light, a sound or a message on a screen."
+      ],
+      "safety_note": "This is a drawing and planning activity. If you ever build real electronics, ask a grown-up to help and never open batteries or touch mains power or outdoor wiring."
+    },
+    {
+      "title": "Solar Research Project",
+      "materials": [
+        "A computer or tablet",
+        "Paper and a pencil",
+        "A grown-up helper"
+      ],
+      "steps": [
+        "With a grown-up, look up how solar panels turn sunlight into electricity.",
+        "Write down three facts you discover.",
+        "Note where each fact came from.",
+        "Share your facts with someone at home."
+      ],
+      "safety_note": "Use the internet with a grown-up and only visit websites a grown-up has checked."
+    }
+  ],
+  "puzzles": [
+    {
+      "title": "Think Like a Young Scientist",
+      "instructions": "Answer each question. Use evidence from the story.",
+      "questions": [
+        "What were the two problems affecting the observatory?",
+        "Why did cleaning the solar panel help?",
+        "What sensor could warn the team about low battery power?",
+        "Design a simple warning system. Draw it and label its parts."
+      ],
+      "answers": [
+        "A cable had been pulled out of its socket by the wind, and the solar panel was covered in leaves so it could not collect enough sunlight.",
+        "Without the leaves in the way, more sunlight reaches the solar cells, so the panel can make more electricity for the battery.",
+        "A battery-level sensor connected to an alert, such as a light or a message.",
+        "Answers will vary. Look for sensors, clear labels and a way to warn people."
+      ]
+    }
+  ],
+  "certificate": {
+    "heading": "Young Scientist Certificate",
+    "text": "This certificate is proudly given to a Young Scientist who gathered evidence, tested ideas and helped Pip solve the mystery of the missing star signal."
+  },
+  "page_count": 11
+}

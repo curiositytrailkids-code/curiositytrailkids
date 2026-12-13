@@ -3,6 +3,7 @@
 Usage: python scripts/build_pdf.py --slug pip-and-the-map
 """
 import argparse
+import re
 import sys
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -36,20 +37,26 @@ from common import EBOOKS_DIR, ROOT, load_json, pdf_filename, validate_content, 
 
 BRAND = "Curiosity Trail Kids"
 TAGLINE = "Little Minds. Big Discoveries."
-GREEN = colors.HexColor("#1e6fd9")
-ORANGE = colors.HexColor("#e8452c")
-BLUE = colors.HexColor("#14285a")
-PURPLE = colors.HexColor("#7b5ea7")
-CREAM = colors.HexColor("#fff8e8")
-INK = colors.HexColor("#14285a")
+
+# Brand colours (see brand.html). Use: navy = text and covers, sky = activities,
+# fox = stories, sunshine = highlights, leaf = nature and success, plum = puzzles,
+# cream = page background.
+NAVY = colors.HexColor("#14285a")
+SKY = colors.HexColor("#1e6fd9")
+FOX = colors.HexColor("#e8452c")
 YELLOW = colors.HexColor("#ffd91a")
+LEAF = colors.HexColor("#1f7a4d")
+PLUM = colors.HexColor("#7b5ea7")
+CREAM = colors.HexColor("#fff8e8")
+INK = NAVY
+# Contrast rules: white on fox red only for big text (3.95:1). Never yellow text on cream.
 
 SECTION_COLOURS = {
-    "Stories": ORANGE,
-    "Science Explained": BLUE,
-    "Activities": GREEN,
-    "Puzzles": PURPLE,
-    "Parent Answer Guide": INK,
+    "Stories": FOX,
+    "Science Explained": LEAF,
+    "Activities": SKY,
+    "Puzzles": PLUM,
+    "Parent Answer Guide": NAVY,
 }
 
 PAGE_W, PAGE_H = A4
@@ -86,13 +93,29 @@ h1 = ParagraphStyle("h1", fontName=HEAD_FONT, fontSize=24, leading=28, textColor
 h2 = ParagraphStyle("h2", fontName=HEAD_FONT, fontSize=17, leading=21, textColor=INK, spaceBefore=6, spaceAfter=6)
 label = ParagraphStyle("label", fontName=HEAD_FONT, fontSize=12, leading=16, textColor=INK, spaceBefore=6, spaceAfter=3)
 divider_title = ParagraphStyle("divider", fontName=HEAD_FONT, fontSize=34, leading=40, alignment=TA_CENTER, textColor=colors.white)
-cert_title = ParagraphStyle("cert", fontName=HEAD_FONT, fontSize=30, leading=36, alignment=TA_CENTER, textColor=ORANGE, spaceAfter=18)
+# Certificate title is leaf green (success), 30pt: large text on cream (5.0:1).
+cert_title = ParagraphStyle("cert", fontName=HEAD_FONT, fontSize=30, leading=36, alignment=TA_CENTER, textColor=LEAF, spaceAfter=18)
 cert_text = ParagraphStyle("certtext", parent=body, fontSize=15, leading=24, alignment=TA_CENTER)
 safety = ParagraphStyle("safety", parent=small, textColor=colors.HexColor("#9a3412"), backColor=colors.HexColor("#fff1e6"), borderPadding=6, spaceBefore=6, spaceAfter=10)
 
 
 read = ParagraphStyle("read", fontName=BODY_BOLD, fontSize=24, leading=40, textColor=INK, spaceAfter=18)
-tagtext = ParagraphStyle("tagtext", fontName=HEAD_FONT, fontSize=11, leading=13, textColor=colors.white)
+# Reading print by age band: 3 = very big, 4-6 = big (as before), 7-9 and 10-13 = book-sized text.
+read_big = ParagraphStyle("read_big", parent=read, fontSize=27, leading=40, spaceAfter=14)
+read_mid = ParagraphStyle("read_mid", fontName=BODY_FONT, fontSize=14, leading=22, textColor=INK, spaceAfter=9)
+read_old = ParagraphStyle("read_old", parent=read_mid, fontSize=12.5, leading=19.5, spaceAfter=8)
+
+
+def age_band(age_range) -> str:
+    m = re.match(r"\d+", str(age_range))
+    n = int(m.group()) if m else 5
+    return "3" if n <= 3 else "4-6" if n <= 6 else "7-9" if n <= 9 else "10-13"
+
+
+READ_STYLES = {"3": read_big, "4-6": read, "7-9": read_mid, "10-13": read_old}
+# Tag text is 14pt bold white so it counts as large text, which is needed on fox red (3.95:1).
+TAG_SIZE = 14
+tagtext = ParagraphStyle("tagtext", fontName=HEAD_FONT, fontSize=TAG_SIZE, leading=TAG_SIZE + 2, textColor=colors.white)
 word = ParagraphStyle("word", fontName=HEAD_FONT, fontSize=22, leading=26, alignment=TA_CENTER, textColor=INK)
 sight = ParagraphStyle("sight", parent=word, fontSize=16, leading=20)
 
@@ -152,9 +175,9 @@ class PipFigure(Flowable):
 
 
 def tag(name, colour):
-    w = stringWidth(name.upper(), HEAD_FONT, 11) + 20
+    w = stringWidth(name.upper(), HEAD_FONT, TAG_SIZE) + 30
     t = Table([[Paragraph(escape(name.upper()), tagtext)]], colWidths=[w], hAlign="LEFT")
-    t.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, -1), colour), ("ROUNDEDCORNERS", [6, 6, 6, 6]), ("LEFTPADDING", (0, 0), (-1, -1), 10), ("RIGHTPADDING", (0, 0), (-1, -1), 10), ("TOPPADDING", (0, 0), (-1, -1), 4), ("BOTTOMPADDING", (0, 0), (-1, -1), 5)]))
+    t.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, -1), colour), ("ROUNDEDCORNERS", [6, 6, 6, 6]), ("LEFTPADDING", (0, 0), (-1, -1), 11), ("RIGHTPADDING", (0, 0), (-1, -1), 11), ("TOPPADDING", (0, 0), (-1, -1), 4), ("BOTTOMPADDING", (0, 0), (-1, -1), 5)]))
     return [t, Spacer(1, 4 * mm)]
 
 
@@ -166,13 +189,29 @@ def word_grid(words, style, cols=4):
     return t
 
 
+word_small = ParagraphStyle("word_small", parent=word, fontSize=17, leading=21)
+
+
+def word_args(words):
+    """Long words (older readers) get a smaller style and 3 columns so they never break."""
+    if max(len(w) for w in words) > 8:
+        return word_small, 3
+    return word, 4
+
+
 def para(text: str, style=body) -> Paragraph:
     return Paragraph(escape(str(text)).replace("\n", "<br/>"), style)
 
 
 def paragraphs(text: str, style=body) -> list:
     chunks = [c.strip() for c in str(text).split("\n\n") if c.strip()]
-    return [para(c, style) for c in chunks]
+    out = []
+    for c in chunks:
+        if c.startswith("## "):
+            out.append(Paragraph(escape(c[3:]), h2))
+        else:
+            out.append(para(c, style))
+    return out
 
 
 class Ebook(BaseDocTemplate):
@@ -232,7 +271,7 @@ class Ebook(BaseDocTemplate):
         for q in pts[1:]:
             star.lineTo(*P(*q))
         star.close()
-        c.setFillColor(ORANGE)
+        c.setFillColor(FOX)
         c.setLineWidth(1.6 * k)
         c.setStrokeColor(INK)
         c.drawPath(star, stroke=1, fill=1)
@@ -250,9 +289,10 @@ class Ebook(BaseDocTemplate):
     def draw_cover(self, c, doc):
         self.last_page = max(self.last_page, doc.page)
         c.saveState()
-        c.setFillColor(GREEN)
+        # Covers are trail navy. The title band is sky blue with a dashed sunshine edge.
+        c.setFillColor(NAVY)
         c.rect(0, 0, PAGE_W, PAGE_H, stroke=0, fill=1)
-        c.setFillColor(colors.HexColor("#14285a"))
+        c.setFillColor(SKY)
         c.roundRect(MARGIN - 4 * mm, PAGE_H - 62 * mm, PAGE_W - 2 * MARGIN + 8 * mm, 40 * mm, 6 * mm, stroke=0, fill=1)
         c.setStrokeColor(YELLOW)
         c.setDash(4, 3)
@@ -294,10 +334,10 @@ class Ebook(BaseDocTemplate):
         c.saveState()
         c.setFillColor(CREAM)
         c.rect(0, 0, PAGE_W, PAGE_H, stroke=0, fill=1)
-        c.setStrokeColor(ORANGE)
+        c.setStrokeColor(LEAF)
         c.setLineWidth(6)
         c.rect(12 * mm, 12 * mm, PAGE_W - 24 * mm, PAGE_H - 24 * mm)
-        c.setStrokeColor(GREEN)
+        c.setStrokeColor(SKY)
         c.setLineWidth(2)
         c.rect(18 * mm, 18 * mm, PAGE_W - 36 * mm, PAGE_H - 36 * mm)
         self.draw_logo(c, PAGE_W / 2 - 25 * mm, 34 * mm)
@@ -318,32 +358,36 @@ def build_story(doc, data):
 
     # Cover
     story += [Spacer(1, 75 * mm), Paragraph(escape(data["title"]), ParagraphStyle("ct", parent=h1, fontSize=40, leading=46, alignment=TA_CENTER, textColor=colors.white))]
-    story += [Spacer(1, 6 * mm), Paragraph(escape(f"Ages {data['age_range']}  |  {data['category']}"), ParagraphStyle("cs", parent=body, alignment=TA_CENTER, fontSize=15, textColor=YELLOW))]
+    story += [Spacer(1, 6 * mm), Paragraph(escape(f"{'Ages' if re.search(r'[-\u2013]', str(data['age_range'])) else 'Age'} {data['age_range']}  |  {data['category']}"), ParagraphStyle("cs", parent=body, alignment=TA_CENTER, fontSize=15, textColor=YELLOW))]
     story += [Spacer(1, 4 * mm), Paragraph(escape(f"Join {MASCOT}!"), ParagraphStyle("cj", parent=body, alignment=TA_CENTER, fontName=HEAD_FONT, fontSize=18, textColor=colors.white))]
     story += [NextPageTemplate("body"), PageBreak()]
 
     # Welcome
-    story += tag("Welcome", ORANGE) + [Paragraph("Hello, explorer!", h1), para(data["summary"])]
+    story += tag("Welcome", NAVY) + [Paragraph("Hello, explorer!", h1), para(data["summary"])]
     story += [Paragraph("What we will learn", h2)]
     story += [para(f"\u2022  {o}") for o in data["learning_objectives"]]
-    story += [Spacer(1, 4 * mm), para("Tip for grown-ups: read each story together first, then let your child read it alone. Answers to the puzzles are at the back.", small)]
+    story += [Spacer(1, 4 * mm), para(data.get("grown_up_tip") or "Tip for grown-ups: read each story together first, then let your child read it alone. Answers to the puzzles are at the back.", small)]
     story += [Spacer(1, 8 * mm), PipSays(pip.get("welcome") or f"Hi! I'm {MASCOT}. Let's learn together!")]
 
     # Sound practice
-    story += [PageBreak()] + tag("Sound practice", GREEN)
-    story += [Paragraph(escape(ph["focus"]), h1), Paragraph("Words to read", h2), word_grid(ph["target_words"], word)]
+    story += [PageBreak()] + tag(ph.get("section_title") or "Sound practice", SKY)
+    story += [Paragraph(escape(ph["focus"]), h1), Paragraph(ph.get("words_title") or "Words to read", h2), word_grid(ph["target_words"], *(word_args(ph["target_words"])))]
     if ph.get("sight_words"):
         story += [Spacer(1, 6 * mm), Paragraph("Tricky words (we just remember these)", h2), word_grid(ph["sight_words"], sight, cols=5)]
     story += [Spacer(1, 8 * mm), PipSays(pip.get("sound") or "Say each word out loud with me!")]
 
     # Stories: one per page, big print
+    band = age_band(data["age_range"])
+    read_style = READ_STYLES[band]
     for s_ in data["stories"]:
-        story += [PageBreak()] + tag("Story", ORANGE) + [Paragraph(escape(s_["title"]), h1), Spacer(1, 4 * mm)] + paragraphs(s_["text"], read) + [Spacer(1, 6 * mm), PipFigure()]
+        story += [PageBreak()] + tag("Story", FOX) + [Paragraph(escape(s_["title"]), h1), Spacer(1, 4 * mm)] + paragraphs(s_["text"], read_style)
+        if band == "4-6":
+            story += [Spacer(1, 6 * mm), PipFigure()]
 
     # Did you know (optional)
     facts = data.get("science_explanations") or []
     if facts:
-        story += [PageBreak()] + tag("Did you know?", BLUE)
+        story += [PageBreak()] + tag("Did you know?", LEAF)
         for i, f in enumerate(facts):
             if i:
                 story.append(CondPageBreak(80 * mm))
@@ -351,7 +395,7 @@ def build_story(doc, data):
 
     # Activities
     story.append(PageBreak())
-    story += tag("Try it", GREEN)
+    story += tag("Try it", SKY)
     for i, a in enumerate(data["activities"]):
         if i:
             story.append(CondPageBreak(120 * mm))
@@ -367,7 +411,7 @@ def build_story(doc, data):
         story.append(Spacer(1, 6 * mm))
 
     # Puzzles
-    story += [PageBreak()] + tag("Puzzles", PURPLE) + [PipSays(pip.get("puzzle") or "Can you help me solve these?"), Spacer(1, 4 * mm)]
+    story += [PageBreak()] + tag("Puzzles", PLUM) + [PipSays(pip.get("puzzle") or "Can you help me solve these?"), Spacer(1, 4 * mm)]
     for i, p in enumerate(data["puzzles"]):
         if i:
             story.append(CondPageBreak(90 * mm))
@@ -381,7 +425,7 @@ def build_story(doc, data):
         story.append(Spacer(1, 6 * mm))
 
     # Parent answer guide
-    story += [PageBreak()] + tag("For grown-ups", INK) + [Paragraph("Parent guide", h1)]
+    story += [PageBreak()] + tag("For grown-ups", NAVY) + [Paragraph("Parent guide", h1)]
     if ph.get("tip"):
         story += [Paragraph("How to help with reading", h2), para(ph["tip"], small)]
     story.append(Paragraph("Puzzle answers", h2))
@@ -389,7 +433,7 @@ def build_story(doc, data):
         block = [Paragraph(escape(p["title"]), label)]
         block += [para(f"{n}.  {a}", small) for n, a in enumerate(p["answers"], 1)]
         story.append(KeepTogether(block))
-    story += [Paragraph("Checking understanding", h2), para("Ask your child to tell you one thing they liked in each story. There are no wrong answers.", small)]
+    story += [Paragraph("Checking understanding", h2), para(data.get("check_understanding") or "Ask your child to tell you one thing they liked in each story. There are no wrong answers.", small)]
 
     # Certificate
     cert = data["certificate"]

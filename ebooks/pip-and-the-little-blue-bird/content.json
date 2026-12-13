@@ -1,0 +1,102 @@
+{
+  "title": "Pip and the Little Blue Bird",
+  "age_range": "3",
+  "category": "Reading",
+  "topic": "First words, colours and friendship",
+  "summary": "Pip the Fox helps a little blue bird find its way home. A cosy picture story with colours, animal sounds and lots of words to say out loud.",
+  "learning_objectives": [
+    "Say and point to colour words like blue, green and brown",
+    "Make animal sounds and join in with words that repeat",
+    "Count to three and listen to a short bedtime story"
+  ],
+  "pip": {
+    "welcome": "Hi! I'm Pip the Fox. Let's say hello to a little bird!",
+    "sound": "Say each word out loud with me!",
+    "puzzle": "Can you help me? Point and say!"
+  },
+  "phonics": {
+    "focus": "First words and colours",
+    "section_title": "Words to say",
+    "words_title": "Words to say",
+    "target_words": [
+      "blue",
+      "green",
+      "brown",
+      "bird",
+      "tree",
+      "nest",
+      "owl",
+      "home",
+      "flower",
+      "tweet"
+    ],
+    "tip": "Read slowly and point to each word or picture. Let your child say the repeating words with you, like hello and tweet. Ask them to point to something blue, green and brown."
+  },
+  "grown_up_tip": "Tip for grown-ups: read each story slowly, point to the words and let your child join in with the words that repeat. Answers to the questions are at the back.",
+  "check_understanding": "Ask your child to show you something blue, something green and something brown. There are no wrong answers.",
+  "stories": [
+    {
+      "title": "Hello, Forest",
+      "text": "Pip the Fox was walking through the green forest.\n\n“Hello, tree!” said Pip.\n\n“Hello, flower!”\n\nThen Pip heard a tiny sound.\n\n“Tweet! Tweet!”\n\nA little blue bird sat beside a big brown tree.\n\n“Hello, bird,” said Pip.\n\nThe bird looked sad."
+    },
+    {
+      "title": "Up in the Tree",
+      "text": "“Are you lost?” asked Pip.\n\n“Tweet,” said the bird.\n\nPip looked up. A little nest was high in the tree.\n\n“Is that your home?”\n\n“Tweet! Tweet!”\n\nPip called his friend, Ollie the Owl.\n\n“Ollie, can you help?”"
+    },
+    {
+      "title": "Home Again",
+      "text": "Ollie flew up, up, up.\n\nHe gently helped the little bird back into its nest.\n\n“Mummy!” chirped the bird.\n\nThe little bird was home again.\n\nPip smiled.\n\n“Goodnight, little bird.”\n\nAnd the forest became quiet."
+    }
+  ],
+  "science_explanations": [],
+  "activities": [
+    {
+      "title": "Colour Hunt",
+      "materials": [
+        "A grown-up helper"
+      ],
+      "steps": [
+        "Look around the room together.",
+        "Ask your child to point to something blue.",
+        "Now find something green, then something brown.",
+        "Say each colour out loud: blue, green, brown."
+      ],
+      "safety_note": "A grown-up should stay with the child and keep small things that could be swallowed out of reach."
+    },
+    {
+      "title": "Little Bird Sounds",
+      "materials": [
+        "A grown-up helper",
+        "A clear, soft space"
+      ],
+      "steps": [
+        "Listen to Pip's bird: tweet, tweet!",
+        "Make the bird sound together.",
+        "Flap your arms like gentle wings.",
+        "Whisper goodnight to the little bird."
+      ],
+      "safety_note": "Keep a clear space around you and stay on soft ground while you flap. A grown-up should stay close."
+    }
+  ],
+  "puzzles": [
+    {
+      "title": "Let's Learn with Pip!",
+      "instructions": "Read each question with a grown-up. Point and say the answer.",
+      "questions": [
+        "What colour was the little bird?",
+        "Can you count three trees? Point and count: one, two, three.",
+        "Can you make a bird sound?"
+      ],
+      "answers": [
+        "Blue",
+        "One, two, three",
+        "Tweet! Tweet!"
+      ]
+    }
+  ],
+  "certificate": {
+    "heading": "Super Listener Certificate",
+    "text": "This certificate is proudly given to a Super Listener who said hello to the forest, helped the little blue bird and made every sound with Pip."
+  },
+  "page_count": 10
+}
