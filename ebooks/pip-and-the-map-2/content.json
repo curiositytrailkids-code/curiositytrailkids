@@ -1,0 +1,142 @@
+{
+  "title": "Pip and the Map 2",
+  "age_range": "4-6",
+  "category": "Reading",
+  "topic": "Short i sounds",
+  "summary": "Join Pip the Fox on a treasure hunt filled with short i words! Beginning readers will practise decoding simple sentences, blending sounds, and finding hidden clues.",
+  "learning_objectives": [
+    "Recognise and pronounce the short i sound (/ɪ/)",
+    "Blend short i CVC words such as pin, pit, dig, and tin",
+    "Read short decodable sentences with confidence",
+    "Identify rhyming words that share the -ip, -in, and -ig word families"
+  ],
+  "pip": {
+    "welcome": "Hi! I am Pip the Fox. Let us read together!",
+    "sound": "Listen to the short i sound! /i/ /i/ in pin!",
+    "puzzle": "You can solve these fun puzzles! Let us try!"
+  },
+  "phonics": {
+    "focus": "Short i (the /ɪ/ sound in pin and sit)",
+    "target_words": [
+      "big",
+      "bin",
+      "dig",
+      "dip",
+      "fit",
+      "fix",
+      "hill",
+      "hit",
+      "jig",
+      "lid",
+      "pig",
+      "pin",
+      "pit",
+      "rib",
+      "rip",
+      "sit",
+      "tin",
+      "tip",
+      "wig",
+      "win"
+    ],
+    "sight_words": [
+      "a",
+      "and",
+      "has",
+      "he",
+      "in",
+      "is",
+      "on",
+      "said",
+      "the",
+      "to"
+    ],
+    "tip": "Help your child stretch out each sound: /p/ - /ɪ/ - /t/. Then slide the sounds together smoothly to say 'pit'."
+  },
+  "stories": [
+    {
+      "title": "Pip and the Big Dig",
+      "text": "Pip has a map.\nPip can dig a big pit.\nPip can sit in the pit.\n\nPip hit a tin lid.\nPip can lift the lid.\nPip has a big win!"
+    },
+    {
+      "title": "The Map on the Hill",
+      "text": "Pip ran to the big hill.\nThe wind hit the map.\nThe map had a rip!\n\nPip can fix the rip.\nPip has a pin in a tin.\nThe pin can fix it!\n\nPip can sit on the tip.\nPip can see the big hill."
+    },
+    {
+      "title": "A Jig for Pip",
+      "text": "Pip has a big pig.\nThe pig is in a pit.\nPip can dig with the pig.\n\nThe pig has a big wig.\nPip had a dip in the pit.\nIt is a fit for Pip!\n\nThe pig did a jig.\nPip did a big jig too!"
+    }
+  ],
+  "science_explanations": [
+    {
+      "title": "Did You Know? Foxes Love to Dig!",
+      "text": "Foxes like Pip have sharp little claws on their paws. They use them to dig safe dens in the dirt, just like in our story!"
+    }
+  ],
+  "activities": [
+    {
+      "title": "Draw Your Own Map",
+      "materials": [
+        "Paper",
+        "Crayons or markers"
+      ],
+      "steps": [
+        "Ask a grown-up to help you find a flat spot to draw.",
+        "Draw a room in your house or a path in your garden.",
+        "Draw an 'X' to mark a spot where Pip can dig for a tin box."
+      ],
+      "safety_note": "Always do drawing activities with a grown-up nearby."
+    },
+    {
+      "title": "Short 'i' Word Hop",
+      "materials": [
+        "Small paper cards with short i words written on them (pit, pin, dig, wig)",
+        "Tape"
+      ],
+      "steps": [
+        "Have a grown-up tape the word cards flat onto a carpeted floor.",
+        "Have a grown-up call out a word like 'dig' or 'pin'.",
+        "Carefully hop or step onto the matching card and sound it out: /d/ /i/ /g/!"
+      ],
+      "safety_note": "Ensure the floor is clear of toys and cords to prevent slipping. Adult supervision required."
+    }
+  ],
+  "puzzles": [
+    {
+      "title": "Missing Sound Mystery",
+      "instructions": "Add the letter 'i' to finish each word from Pip's story.",
+      "questions": [
+        "p _ n (a sharp helper to fix a rip)",
+        "d _ g (what Pip does with his paws)",
+        "p _ t (a hole in the dirt)",
+        "w _ n (Pip felt happy with his big ___!)"
+      ],
+      "answers": [
+        "pin",
+        "dig",
+        "pit",
+        "win"
+      ]
+    },
+    {
+      "title": "Rhyme Time with Pip",
+      "instructions": "Pick the word that rhymes with the first word.",
+      "questions": [
+        "Which word rhymes with pig? (wig / tin)",
+        "Which word rhymes with dip? (tip / hit)",
+        "Which word rhymes with bin? (pin / sit)"
+      ],
+      "answers": [
+        "wig",
+        "tip",
+        "pin"
+      ]
+    }
+  ],
+  "certificate": {
+    "heading": "Reading Star Certificate",
+    "text": "This certificate is awarded to a super reader for mastering the short i sound with Pip the Fox!"
+  },
+  "generated_by": "Gemini (gemini-3.8-flash), pending human review",
+  "page_count": 11
+}
