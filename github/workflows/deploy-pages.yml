@@ -1,0 +1,51 @@
+name: Deploy Curiosity Trail Kids
+
+# Runs only when something is merged into main (or when you run it by hand).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Assemble site
+        run: |
+          mkdir -p _site/ebooks
+          cp -r website/. _site/
+          # Public files only: PDFs and the library index (not content.json)
+          cp ebooks/library.json _site/ebooks/
+          for dir in ebooks/*/; do
+            slug=$(basename "$dir")
+            mkdir -p "_site/ebooks/$slug"
+            cp "$dir"*.pdf "_site/ebooks/$slug/" 2>/dev/null || true
+          done
+          touch _site/.nojekyll
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
