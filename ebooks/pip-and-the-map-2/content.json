@@ -1,0 +1,138 @@
+{
+  "title": "Pip and the Map 2",
+  "age_range": "4-6",
+  "category": "Reading",
+  "topic": "Short i sounds",
+  "summary": "Join Pip the Fox on an exciting trail as he follows his map, fixes a rip, and practices decodable short i words.",
+  "learning_objectives": [
+    "Recognise and blend the short i vowel sound (/ɪ/) in simple CVC words",
+    "Read decodable sentences with target short i words and common sight words",
+    "Build early reading confidence through repetition, rhyming puzzles, and hands-on activities"
+  ],
+  "pip": {
+    "welcome": "Hi! I am Pip. Let us read together today!",
+    "sound": "Make the short i sound: ih, ih, ih like Pip!",
+    "puzzle": "Can you help me solve these fun word puzzles?"
+  },
+  "phonics": {
+    "focus": "Short i (the /ɪ/ sound in pin and sit)",
+    "target_words": [
+      "Pip",
+      "dig",
+      "pit",
+      "pin",
+      "tin",
+      "lid",
+      "rip",
+      "fit",
+      "sit",
+      "big",
+      "wig",
+      "sip",
+      "tip",
+      "hid",
+      "win",
+      "jig"
+    ],
+    "sight_words": [
+      "the",
+      "is",
+      "a",
+      "and",
+      "to",
+      "in",
+      "on",
+      "see",
+      "he",
+      "said"
+    ],
+    "tip": "Help your child stretch out each sound: /p/ - /ɪ/ - /p/, then blend them smoothly together to make 'Pip'. Point under each word as you read."
+  },
+  "stories": [
+    {
+      "title": "Pip Digs in the Pit",
+      "text": "Pip has a big map.\nPip ran to the pit.\n\nCan Pip dig in the pit?\nPip can dig, dig, dig!\n\nPip hit a tin lid.\nIs it a big pin?\n\nIt is a tin lid in the pit!\nPip is glad he did dig."
+    },
+    {
+      "title": "Pip and the Big Rip",
+      "text": "Pip sat on a big hill.\nPip had his map.\n\nOh no, the map has a rip!\nIt is a big rip.\n\nPip got a pin.\nCan the pin fit the rip?\n\nThe pin did fit the rip!\nNow Pip can see the map."
+    },
+    {
+      "title": "A Win for Pip",
+      "text": "Pip ran to the big tip.\nPip hid by the bin.\n\nPip took a quick sip.\nHe sat to look at the map.\n\nThe map led to a tin kit.\nPip put the lid on the kit.\n\n\"It is a win!\" said Pip.\nPip did a big jig!"
+    }
+  ],
+  "science_explanations": [
+    {
+      "title": "Did You Know? Foxes and Maps",
+      "text": "Foxes like Pip do not use paper maps! Real foxes use their super sense of smell and sharp ears to find their way around the woods."
+    }
+  ],
+  "activities": [
+    {
+      "title": "Dig in the Sound Pit",
+      "materials": [
+        "A shallow tub or bowl",
+        "Dry rice, oats, or shredded paper",
+        "Small paper strips with short i words (dig, pin, tin, lid, rip, sit)"
+      ],
+      "steps": [
+        "An adult writes short i words on paper strips and hides them in the tub.",
+        "Use your fingers or a spoon to 'dig' in the pit like Pip.",
+        "When you find a strip, sound out the letters and read the word aloud!"
+      ],
+      "safety_note": "Adult supervision required. Keep small paper slips and dry sensory materials away from younger children who may put items in their mouths."
+    },
+    {
+      "title": "Make Pip's Secret Map",
+      "materials": [
+        "A sheet of paper",
+        "Crayons or washable markers"
+      ],
+      "steps": [
+        "Draw three spots on your paper: a 'pit', a 'bin', and a 'hill'.",
+        "Draw a dotted trail showing Pip how to walk from the pit to the hill.",
+        "Label each spot by sounding out the letters: p-i-t, b-i-n, and h-i-l-l!"
+      ],
+      "safety_note": "Always use child-safe, washable art supplies with adult supervision."
+    }
+  ],
+  "puzzles": [
+    {
+      "title": "Pip's Word Match",
+      "instructions": "Read each clue and choose the correct short i word from the box: [dig, lid, rip, pin].",
+      "questions": [
+        "1. You do this with a shovel in the dirt: d-i-g is ___.",
+        "2. This covers the top of a pot or a tin: l-i-d is ___.",
+        "3. A tear in paper or cloth: r-i-p is ___.",
+        "4. A tiny sharp metal tool that holds things together: p-i-n is ___."
+      ],
+      "answers": [
+        "dig",
+        "lid",
+        "rip",
+        "pin"
+      ]
+    },
+    {
+      "title": "Rhyme Time with Pip",
+      "instructions": "Find the word that rhymes with the target word. Pick from: [wig, sit, sip].",
+      "questions": [
+        "1. What rhymes with big: wig, sit, or sip?",
+        "2. What rhymes with fit: wig, sit, or sip?",
+        "3. What rhymes with tip: wig, sit, or sip?"
+      ],
+      "answers": [
+        "wig",
+        "sit",
+        "sip"
+      ]
+    }
+  ],
+  "certificate": {
+    "heading": "Super Reader Award!",
+    "text": "This certificate celebrates a wonderful reader who read Pip and the Map 2, mastered short i sounds, and helped Pip the Fox explore the trail!"
+  },
+  "generated_by": "Gemini (gemini-3.8-flash), pending human review",
+  "page_count": 11
+}
