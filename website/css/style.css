@@ -84,6 +84,8 @@ section.panel .sticker { display: inline-block; background: var(--yellow); borde
 .card .thumb { background: var(--navy); color: var(--yellow); font-family: var(--heavy); text-transform: uppercase; height: 140px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 14px; font-size: 1.25rem; line-height: 1.15; border-bottom: 3px dashed var(--yellow); }
 /* Cards on navy sections get a white outline and sunshine shadow so navy covers stand out */
 .doodle .card { border-color: #fff; box-shadow: 6px 6px 0 var(--yellow); }
+/* One cover image per ebook (3:4) */
+.card img.cover { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: contain; border-bottom: 3px dashed var(--yellow); background: var(--navy); }
 /* Activity items (printables, workbooks) use sky blue with white text (4.9:1) */
 .card .thumb.activity { background: var(--blue); color: #fff; }
 .card .body { padding: 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }

@@ -8,7 +8,8 @@
       "topic": "Short i sounds and tracing the letter i",
       "summary": "Join Pip the Fox in three tiny stories full of short i words like dig, pig and big. Read along, trace the letter i with your finger and earn a Super Reader certificate.",
       "pages": 12,
-      "pdf": "ebooks/pip-and-the-big-i/Pip_and_the_Big_i.pdf"
+      "pdf": "ebooks/pip-and-the-big-i/Pip_and_the_Big_i.pdf",
+      "cover": "ebooks/pip-and-the-big-i/cover-auto.jpg"
     },
     {
       "slug": "pip-and-the-little-blue-bird",
@@ -18,7 +19,8 @@
       "topic": "First words, colours and friendship",
       "summary": "Pip the Fox helps a little blue bird find its way home. A cosy picture story with colours, animal sounds and lots of words to say out loud.",
       "pages": 10,
-      "pdf": "ebooks/pip-and-the-little-blue-bird/Pip_and_the_Little_Blue_Bird.pdf"
+      "pdf": "ebooks/pip-and-the-little-blue-bird/Pip_and_the_Little_Blue_Bird.pdf",
+      "cover": "ebooks/pip-and-the-little-blue-bird/cover-auto.jpg"
     },
     {
       "slug": "pip-and-the-map",
@@ -28,7 +30,8 @@
       "topic": "Short a sounds",
       "summary": "Join Pip the Fox in three tiny stories full of short a words like map, hat and van. Read along, play sound games and earn a Super Reader certificate.",
       "pages": 11,
-      "pdf": "ebooks/pip-and-the-map/Pip_and_the_Map.pdf"
+      "pdf": "ebooks/pip-and-the-map/Pip_and_the_Map.pdf",
+      "cover": "ebooks/pip-and-the-map/cover.jpg"
     },
     {
       "slug": "pip-and-the-missing-star-signal",
@@ -38,7 +41,8 @@
       "topic": "Mystery, science and problem-solving",
       "summary": "The light on Starwatch Hill has gone dark. Pip and his cousin Rowan use evidence, an experiment and a little science to find out why. A short mystery about solar power and how to solve problems.",
       "pages": 11,
-      "pdf": "ebooks/pip-and-the-missing-star-signal/Pip_and_the_Missing_Star_Signal.pdf"
+      "pdf": "ebooks/pip-and-the-missing-star-signal/Pip_and_the_Missing_Star_Signal.pdf",
+      "cover": "ebooks/pip-and-the-missing-star-signal/cover-auto.jpg"
     },
     {
       "slug": "pip-and-the-secret-of-the-whispering-woods",
@@ -48,7 +52,8 @@
       "topic": "Mystery, courage and curiosity",
       "summary": "Pip and Luna the Rabbit follow three clues into the Whispering Woods to find out why the forest is making strange sounds. A short chapter mystery about noticing details.",
       "pages": 10,
-      "pdf": "ebooks/pip-and-the-secret-of-the-whispering-woods/Pip_and_the_Secret_of_the_Whispering_Woods.pdf"
+      "pdf": "ebooks/pip-and-the-secret-of-the-whispering-woods/Pip_and_the_Secret_of_the_Whispering_Woods.pdf",
+      "cover": "ebooks/pip-and-the-secret-of-the-whispering-woods/cover-auto.jpg"
     }
   ]
 }

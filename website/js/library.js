@@ -1,13 +1,25 @@
 // Loads ebooks/library.json and renders cards. Uses relative paths so the site
 // works both at <user>.github.io/ and <user>.github.io/<repo>/.
+// Each book shows its cover image when library.json has one, otherwise a navy title tile.
 (function () {
   function card(book) {
     var el = document.createElement("article");
     el.className = "card";
 
-    var thumb = document.createElement("div");
-    thumb.className = "thumb";
-    thumb.textContent = book.title;
+    var thumb;
+    if (book.cover) {
+      thumb = document.createElement("img");
+      thumb.className = "cover";
+      thumb.src = book.cover;
+      thumb.alt = "Cover of " + book.title;
+      thumb.width = 300;
+      thumb.height = 400;
+      thumb.loading = "lazy";
+    } else {
+      thumb = document.createElement("div");
+      thumb.className = "thumb";
+      thumb.textContent = book.title;
+    }
 
     var body = document.createElement("div");
     body.className = "body";
