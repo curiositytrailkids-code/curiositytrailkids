@@ -35,6 +35,7 @@ jobs:
             slug=$(basename "$dir")
             mkdir -p "_site/ebooks/$slug"
             cp "$dir"*.pdf "_site/ebooks/$slug/" 2>/dev/null || true
+            cp "$dir"cover.* "$dir"cover-auto.* "_site/ebooks/$slug/" 2>/dev/null || true
           done
           touch _site/.nojekyll
 
