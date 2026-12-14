@@ -69,7 +69,7 @@ main{max-width:1160px;margin:auto;padding:0 24px 60px}
 .filters button[aria-pressed="true"]{background:var(--yellow);box-shadow:3px 3px 0 var(--navy)}
 .book-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
 .book-card{background:#fff;border-radius:18px;padding:15px;box-shadow:0 8px 20px rgba(20,40,90,.09);display:flex;flex-direction:column}
-.book-card img,.book-card .thumb{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;display:flex}
+.book-card img,.book-card .thumb{width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;background:var(--navy);border-radius:12px;display:flex}
 .book-card .thumb{background:var(--navy);color:var(--yellow);font-family:var(--heavy);text-transform:uppercase;align-items:center;justify-content:center;text-align:center;padding:14px;font-size:1.3rem;line-height:1.15}
 .book-card .thumb.activity{background:var(--blue);color:#fff}
 .book-card h3{font-size:1.25rem;color:var(--navy);margin:12px 0 3px}
@@ -150,10 +150,9 @@ footer a{color:var(--yellow)}
 <footer><strong>Curiosity Trail Kids</strong><br>Little Minds. Big Discoveries. · © <span id="year">2026</span> Curiosity Trail Kids · <a href="about.html">About</a></footer>
 <script>
 document.getElementById('year').textContent = new Date().getFullYear();
-// Books come from ebooks/library.json, so new books appear after the build. Extra printables are listed here.
-const COVERS = {'pip-and-the-map':'img/pip-and-the-map-cover.jpg'};
-const PRINTABLES = [{title:'Pip’s Letter Tracing Workbook',age:'4–6',topic:'Trace letters A to Z on paper or iPad',pdf:'downloads/Pip-Letter-Tracing-Workbook.pdf',label:'Download free workbook',activity:true}];
-const FALLBACK = [{slug:'pip-and-the-map',title:'Pip and the Map',age_range:'4-6',topic:'Short a sounds',pdf:'ebooks/pip-and-the-map/Pip_and_the_Map.pdf'}];
+// Books and their covers come from ebooks/library.json, so new books appear after the build. Extra printables are listed here.
+const PRINTABLES = [{title:'Pip’s Letter Tracing Workbook',age:'4–6',topic:'Trace letters A to Z on paper or iPad',pdf:'downloads/Pip-Letter-Tracing-Workbook.pdf',cover:'img/pip-letter-tracing-workbook-cover.jpg',label:'Download workbook',activity:true}];
+const FALLBACK = [{slug:'pip-and-the-map',title:'Pip and the Map',age_range:'4-6',topic:'Short a sounds',pdf:'ebooks/pip-and-the-map/Pip_and_the_Map.pdf',cover:'ebooks/pip-and-the-map/cover.jpg'}];
 const AGES = {'3':['🌙','Age 3 adventures','First words and cosy stories'],'4–6':['🦊','Ages 4–6 adventures','Phonics, numbers and nature'],'7–9':['🧩','Ages 7–9 adventures','Puzzles, science and new journeys'],'10–13':['🏰','Ages 10–13 adventures','Mysteries, history and projects']};
 let items = [], current = 'all';
 const grid = document.getElementById('book-grid');
@@ -161,7 +160,7 @@ const norm = a => String(a).replace('-', '–');
 function el(tag, cls, text){const e=document.createElement(tag); if(cls) e.className=cls; if(text) e.textContent=text; return e}
 function card(b){
   const a = el('article','book-card');
-  if (COVERS[b.slug]) { const i=el('img'); i.src=COVERS[b.slug]; i.alt='Cover of '+b.title; i.loading='lazy'; i.width=300; i.height=400; a.append(i); }
+  if (b.cover) { const i=el('img'); i.src=b.cover; i.alt='Cover of '+b.title; i.loading='lazy'; i.width=300; i.height=400; a.append(i); }
   else a.append(el('div','thumb'+(b.activity?' activity':''), b.title));
   const link = el('a','btn', b.label || 'Download free PDF'); link.href=b.pdf; link.setAttribute('download','');
   a.append(el('h3','',b.title), el('p','','Ages '+b.age+' · '+b.topic), link);
@@ -181,7 +180,7 @@ function setAge(age){
 }
 document.querySelectorAll('#age-filters button').forEach(b => b.addEventListener('click', () => setAge(b.dataset.age)));
 document.querySelectorAll('[data-jump]').forEach(a => a.addEventListener('click', () => setAge(a.dataset.jump)));
-function load(list){ items = list.map(b => ({slug:b.slug,title:b.title,age:norm(b.age_range),topic:b.topic,pdf:b.pdf})).concat(PRINTABLES); render(); }
+function load(list){ items = list.map(b => ({slug:b.slug,title:b.title,age:norm(b.age_range),topic:b.topic,pdf:b.pdf,cover:b.cover})).concat(PRINTABLES); render(); }
 fetch('ebooks/library.json').then(r => r.json()).then(l => load(l.ebooks || [])).catch(() => load(FALLBACK));
 </script>
 </body>
