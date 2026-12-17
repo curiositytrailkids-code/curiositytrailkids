@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Playful ebooks for curious children ages 3–13. Follow Pip the Fox on a trail of stories, reading and discovery.">
+<meta name="theme-color" content="#14285a">
+<title>Curiosity Trail Kids | Little Minds. Big Discoveries.</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* Brand colours: navy = text and covers, blue = activities, fox = stories, yellow = highlights,
+   leaf = nature and success, plum = puzzles, cream = page background.
+   White text on fox red only for big headings. Never yellow text on cream. */
+:root{
+  --navy:#14285a;--blue:#1e6fd9;--fox:#e8452c;--yellow:#ffd91a;--leaf:#1f7a4d;--plum:#7b5ea7;
+  --cream:#fff8e8;--tint:#e8f1fc;--ink:#14285a;--muted:#4a5b78;--white:#fff;--line:#e8e2d5;
+  --shadow:0 14px 35px rgba(20,40,90,.12);
+  --heavy:"Lilita One","Arial Black",Impact,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:600 16px/1.6 Nunito,system-ui,sans-serif}
+a{color:inherit}
+button{font:inherit}
+h1,h2,h3,.brand{font-family:var(--heavy);font-weight:400;line-height:1.12}
+.site-header{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.site-header:after{content:"";position:absolute;width:340px;height:340px;border:48px solid rgba(255,217,26,.10);border-radius:50%;right:-100px;top:-170px}
+.nav-wrap{max-width:1160px;margin:auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;position:relative;z-index:1;flex-wrap:wrap}
+.brand{font-size:1.4rem;text-decoration:none;display:flex;align-items:center;gap:10px;text-transform:uppercase;letter-spacing:.4px;color:var(--yellow)}
+.brand-mark{width:42px;height:42px;border-radius:14px;background:var(--yellow);color:var(--navy);display:grid;place-items:center;font-size:1.5rem}
+.nav-links{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.nav-links a{text-decoration:none;font-weight:800;color:#fff;text-transform:uppercase;font-size:.9rem}
+.nav-links a:hover{color:var(--yellow)}
+.hero{max-width:1160px;margin:auto;padding:58px 24px 76px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:38px;position:relative;z-index:1}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,217,26,.16);color:var(--yellow);border:1px solid rgba(255,217,26,.4);border-radius:99px;padding:6px 14px;font-size:.9rem;font-weight:900;letter-spacing:.03em}
+.hero h1{font-size:clamp(2.7rem,6vw,4.8rem);color:#fff;margin:18px 0 14px;max-width:650px;text-transform:uppercase}
+.hero h1 em{font-style:normal;color:var(--yellow)}
+.hero-copy{font-size:1.15rem;color:#e7effb;max-width:570px;margin:0 0 25px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;border:0;border-radius:999px;padding:12px 22px;text-decoration:none;font-weight:900;cursor:pointer;transition:transform .18s,box-shadow .18s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.18)}
+.btn-yellow{background:var(--yellow);color:var(--navy)}
+.btn-light{background:#fff;color:var(--navy)}
+.hero-art{max-width:440px;width:100%;justify-self:center;transform:rotate(2deg);filter:drop-shadow(0 22px 22px rgba(0,0,0,.3))}
+.hero-art img{display:block;width:100%;height:auto;border-radius:22px;border:8px solid #fff;aspect-ratio:2/3;object-fit:cover}
+main{max-width:1160px;margin:auto;padding:0 24px 60px}
+.section{padding:52px 0 12px}
+.section-heading{text-align:center;max-width:700px;margin:0 auto 28px}
+.section-heading h2{font-size:clamp(2rem,4vw,3rem);color:var(--navy);margin:0 0 9px}
+.section-heading p{margin:0;color:var(--muted);font-size:1.05rem}
+.featured{display:grid;grid-template-columns:250px 1fr;gap:32px;align-items:center;background:#fff;border:3px solid var(--navy);border-radius:26px;padding:24px;box-shadow:6px 6px 0 var(--navy)}
+.featured-cover{width:100%;max-width:250px;height:auto;border-radius:16px;box-shadow:0 12px 24px rgba(20,40,90,.22)}
+.pill{display:inline-block;border-radius:99px;padding:5px 12px;background:var(--yellow);color:var(--navy);font-size:.82rem;font-weight:900}
+.featured h3{font-size:2rem;color:var(--navy);margin:12px 0 8px}
+.featured p{color:var(--muted);margin:0 0 16px}
+.age-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.age-card{background:#fff;border:3px solid transparent;border-radius:20px;padding:20px 14px;text-align:center;box-shadow:0 8px 22px rgba(20,40,90,.07);text-decoration:none;display:block}
+.age-card:nth-child(1){border-color:var(--blue)}.age-card:nth-child(2){border-color:var(--fox)}.age-card:nth-child(3){border-color:var(--plum)}.age-card:nth-child(4){border-color:var(--leaf)}
+.age-card .emoji{font-size:2rem}.age-card h3{font-size:1.35rem;color:var(--navy);margin:7px 0 3px}.age-card p{font-size:.9rem;color:var(--muted);margin:0}
+.library{background:var(--tint);border-radius:28px;padding:34px;margin-top:44px}
+.library-head{text-align:center;margin-bottom:22px}
+.library-head h2{font-size:2.4rem;color:var(--navy);margin:0 0 6px}
+.library-head p{margin:0;color:var(--muted)}
+.filters{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:20px 0}
+.filters button{border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:99px;padding:8px 16px;font-weight:900;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--yellow);box-shadow:3px 3px 0 var(--navy)}
+.book-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.book-card{background:#fff;border-radius:18px;padding:15px;box-shadow:0 8px 20px rgba(20,40,90,.09);display:flex;flex-direction:column}
+.book-card img,.book-card .thumb{width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;background:var(--navy);border-radius:12px;display:flex}
+.book-card .thumb{background:var(--navy);color:var(--yellow);font-family:var(--heavy);text-transform:uppercase;align-items:center;justify-content:center;text-align:center;padding:14px;font-size:1.3rem;line-height:1.15}
+.book-card .thumb.activity{background:var(--blue);color:#fff}
+.book-card h3{font-size:1.25rem;color:var(--navy);margin:12px 0 3px}
+.book-card p{font-size:.94rem;color:var(--muted);margin:0 0 12px}
+.book-card .btn{width:100%;padding:10px 14px;background:var(--blue);color:#fff;margin-top:auto}
+.coming{border:2px dashed var(--navy);background:rgba(255,255,255,.7);border-radius:18px;padding:24px;text-align:center;color:var(--muted)}
+.coming strong{display:block;font-family:var(--heavy);font-weight:400;color:var(--navy);font-size:1.2rem}
+.coming .emoji{font-size:2rem}
+.more{text-align:center;margin-top:22px}
+.together{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.tip{background:#fff;border-radius:18px;padding:20px;text-align:center;border:2px solid var(--navy)}
+.tip .emoji{font-size:2rem}.tip h3{color:var(--navy);font-size:1.2rem;margin:8px 0 4px}.tip p{margin:0;color:var(--muted);font-size:.94rem}
+.help{margin-top:42px;background:#fff;border:3px solid var(--navy);border-radius:22px;padding:24px 28px;box-shadow:6px 6px 0 var(--yellow)}
+.help h2{font-size:1.8rem;color:var(--navy);margin:0 0 10px}.help p{margin:6px 0;color:var(--muted)}
+footer{background:var(--navy);color:#e7effb;text-align:center;padding:28px 20px;border-top:4px dashed var(--yellow)}
+footer strong{color:var(--yellow);font-family:var(--heavy);font-weight:400;text-transform:uppercase}
+footer a{color:var(--yellow)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.site-header :focus-visible,footer :focus-visible{outline-color:var(--yellow)}
+@media(max-width:760px){.nav-wrap{flex-wrap:wrap}.nav-links{gap:14px;font-size:.92rem}.hero{grid-template-columns:1fr;text-align:center;padding-top:42px;gap:28px}.hero-copy{margin-left:auto;margin-right:auto}.actions{justify-content:center}.hero-art{max-width:300px}.featured{grid-template-columns:1fr;text-align:center}.featured-cover{max-width:190px;margin:auto}.age-grid{grid-template-columns:repeat(2,1fr)}.together{grid-template-columns:1fr}.library{padding:24px 16px}}
+@media(max-width:420px){.nav-links{width:100%;justify-content:center}.hero h1{font-size:2.65rem}.age-card{padding:15px 8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+
+/* --- kid and parent upgrade --- */
+.hero-art{position:relative}
+.bubble{position:absolute;left:-26px;bottom:34px;background:#fff;color:var(--navy);font:400 1.15rem/1.2 var(--heavy);padding:12px 18px;border:3px solid var(--navy);border-radius:20px 20px 20px 4px;transform:rotate(-3deg);box-shadow:4px 4px 0 var(--yellow);max-width:190px}
+.perks{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:-34px 0 0;position:relative;z-index:2}
+.perk{background:#fff;border:3px solid var(--navy);border-radius:18px;padding:14px 12px;text-align:center;box-shadow:4px 4px 0 var(--navy)}
+.perk b{display:block;font:400 1.05rem var(--heavy);color:var(--navy)}.perk span{font-size:.85rem;color:var(--muted)}
+.btn{font-size:1.05rem;padding:14px 26px;border:3px solid var(--navy)}
+.btn-yellow{box-shadow:4px 4px 0 var(--navy)}
+.age-card{transition:transform .18s}.age-card:hover{transform:translateY(-6px) rotate(-1deg)}
+.age-card:nth-child(1){background:#e8f1fc}.age-card:nth-child(2){background:#ffe9e4}.age-card:nth-child(3){background:#f1eaff}.age-card:nth-child(4){background:#e2f5ea}
+.age-art{width:96px;height:96px;object-fit:contain;display:block;margin:0 auto}
+.age-art+.emoji{display:none}
+.book-card{border:3px solid var(--navy);border-radius:22px;box-shadow:5px 5px 0 var(--navy);transition:transform .18s}
+.book-card:hover{transform:translateY(-4px)}
+.book-card img{object-fit:cover}
+.age-pill{align-self:flex-start;margin-top:12px;border-radius:99px;padding:4px 12px;font-size:.8rem;font-weight:900;color:#fff;background:var(--blue)}
+.age-pill.a46{background:var(--fox)}.age-pill.a79{background:var(--plum)}.age-pill.a1013{background:var(--leaf)}
+.book-card h3{margin-top:8px}
+.book-card .sum{font-size:.9rem;color:var(--muted);margin:0 0 12px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.book-card .btn{background:var(--fox);font-size:1rem;padding:11px 14px}
+@media(max-width:760px){.perks{grid-template-columns:repeat(2,1fr);margin-top:-24px}.bubble{left:0;bottom:8px;font-size:1rem}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="nav-wrap">
+    <a class="brand" href="index.html" aria-label="Curiosity Trail Kids home"><span class="brand-mark" aria-hidden="true">🦊</span> Curiosity Trail Kids</a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#books">Our books</a><a href="#ages">Browse by age</a><a href="#grownups">For grown-ups</a><a href="about.html">About</a><a href="support.html">Support</a>
+    </nav>
+  </div>
+  <section class="hero">
+    <div>
+      <span class="eyebrow">✨ STORIES • DISCOVERY • BIG IDEAS</span>
+      <h1>Little Minds.<br><em>Big Discoveries.</em></h1>
+      <p class="hero-copy">Follow Pip the Fox on a trail of playful ebooks made for curious kids ages 3–13. Read a story, try something new, and let the questions lead the way.</p>
+      <div class="actions"><a class="btn btn-yellow" href="#books">Explore our books <span aria-hidden="true">→</span></a><a class="btn btn-light" href="#ages">Find your age group</a></div>
+    </div>
+    <div class="hero-art"><img src="img/pip-and-the-map-cover.jpg" width="800" height="1200" alt="Pip the orange fox holding a map in a sunny forest beside a treehouse"><div class="bubble">Hi! I’m Pip. Ready to explore?</div></div>
+  </section>
+</header>
+<main>
+  <div class="perks" aria-label="Why families like our books">
+    <div class="perk"><b>Free PDFs</b><span>Download in one tap</span></div>
+    <div class="perk"><b>No sign-up</b><span>Just open and read</span></div>
+    <div class="perk"><b>Print or tablet</b><span>Draw right on the pages</span></div>
+    <div class="perk"><b>Read together</b><span>Made to share with a grown-up</span></div>
+  </div>
+  <section class="section" id="books">
+    <div class="section-heading"><h2>Start your next adventure</h2><p>Meet our featured free sample and take the first step along the Curiosity Trail.</p></div>
+    <div class="featured">
+      <img class="featured-cover" src="img/pip-and-the-map-cover.jpg" width="250" height="375" alt="Illustrated cover art for Pip and the Map">
+      <div><span class="pill">FREE SAMPLE · AGES 4–6</span><h3>Pip and the Map</h3><p>Join Pip for a little reading adventure. A playful short-a phonics sample for early readers to enjoy with a grown-up.</p><a class="btn btn-yellow" href="ebooks/pip-and-the-map/Pip_and_the_Map.pdf" download>Get the free book ↓</a></div>
+    </div>
+  </section>
+  <section class="section" id="ages">
+    <div class="section-heading"><h2>A trail for every age</h2><p>Choose an age group to discover stories, activities and ideas made for growing minds.</p></div>
+    <div class="age-grid">
+      <a class="age-card" href="#library" data-jump="3"><img class="age-art" src="img/age-3.png" alt="" width="96" height="96" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="emoji" aria-hidden="true">🧸</div><h3>Age 3</h3><p>First words, colours &amp; bedtime</p></a>
+      <a class="age-card" href="#library" data-jump="4–6"><img class="age-art" src="img/age-4-6.png" alt="" width="96" height="96" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="emoji" aria-hidden="true">🦊</div><h3>Ages 4–6</h3><p>Phonics, numbers &amp; nature</p></a>
+      <a class="age-card" href="#library" data-jump="7–9"><img class="age-art" src="img/age-7-9.png" alt="" width="96" height="96" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="emoji" aria-hidden="true">🧩</div><h3>Ages 7–9</h3><p>Adventure, puzzles &amp; science</p></a>
+      <a class="age-card" href="#library" data-jump="10–13"><img class="age-art" src="img/age-10-13.png" alt="" width="96" height="96" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="emoji" aria-hidden="true">🔍</div><h3>Ages 10–13</h3><p>Mysteries, history &amp; projects</p></a>
+    </div>
+  </section>
+  <section class="library" id="library" aria-labelledby="library-title">
+    <div class="library-head"><h2 id="library-title">Explore the book trail</h2><p>More discoveries are on their way. Pick an age to see what's growing.</p></div>
+    <div class="filters" id="age-filters" role="group" aria-label="Filter books by age">
+      <button type="button" data-age="all" aria-pressed="true">All ages</button><button type="button" data-age="3" aria-pressed="false">Age 3</button><button type="button" data-age="4–6" aria-pressed="false">Ages 4–6</button><button type="button" data-age="7–9" aria-pressed="false">Ages 7–9</button><button type="button" data-age="10–13" aria-pressed="false">Ages 10–13</button>
+    </div>
+    <div class="book-grid" id="book-grid" aria-live="polite">Loading&hellip;</div>
+    <p class="more"><a class="btn btn-yellow" href="library.html">See the full library</a></p>
+  </section>
+  <section class="section" id="grownups">
+    <div class="section-heading"><h2>Made for little moments together</h2><p>Easy ways to turn reading time into curiosity time.</p></div>
+    <div class="together">
+      <div class="tip"><div class="emoji" aria-hidden="true">📖</div><h3>Read together</h3><p>Snuggle up at bedtime or share a story after school.</p></div>
+      <div class="tip"><div class="emoji" aria-hidden="true">💡</div><h3>Wonder out loud</h3><p>Pause, ask questions and follow your child's ideas.</p></div>
+      <div class="tip"><div class="emoji" aria-hidden="true">✏️</div><h3>Try it on paper</h3><p>Print a sample or use a tablet to draw and practise.</p></div>
+    </div>
+    <div class="help"><h2>Reading and writing on a tablet</h2><p><strong>iPad:</strong> Open the downloaded PDF in Files, then tap the Markup (pen) icon.</p><p><strong>Android:</strong> Open the PDF in Adobe Acrobat Reader and choose Draw.</p><p><strong>Grown-ups:</strong> Keep a clean copy so your child can practise again.</p></div>
+  </section>
+</main>
+<footer><strong>Curiosity Trail Kids</strong><br>Little Minds. Big Discoveries. · © <span id="year">2026</span> Curiosity Trail Kids · <a href="about.html">About</a></footer>
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+// Books and their covers come from ebooks/library.json, so new books appear after the build. Extra printables are listed here.
+const PRINTABLES = [{title:'Pip’s Letter Tracing Workbook',age:'4–6',topic:'Trace letters A to Z on paper or iPad',summary:'Trace letters A to Z on paper or on an iPad with Pip the Fox.',pages:29,pdf:'downloads/Pip-Letter-Tracing-Workbook.pdf',cover:'img/pip-letter-tracing-workbook-cover.jpg',label:'Download workbook',activity:true}];
+const FALLBACK = [{slug:'pip-and-the-map',title:'Pip and the Map',age_range:'4-6',topic:'Short a sounds',pdf:'ebooks/pip-and-the-map/Pip_and_the_Map.pdf',cover:'ebooks/pip-and-the-map/cover.jpg'}];
+const AGES = {'3':['🌙','Age 3 adventures','First words and cosy stories'],'4–6':['🦊','Ages 4–6 adventures','Phonics, numbers and nature'],'7–9':['🧩','Ages 7–9 adventures','Puzzles, science and new journeys'],'10–13':['🏰','Ages 10–13 adventures','Mysteries, history and projects']};
+let items = [], current = 'all';
+const grid = document.getElementById('book-grid');
+const norm = a => String(a).replace('-', '–');
+function el(tag, cls, text){const e=document.createElement(tag); if(cls) e.className=cls; if(text) e.textContent=text; return e}
+function card(b){
+  const a = el('article','book-card');
+  if (b.cover) { const i=el('img'); i.src=b.cover; i.alt='Cover of '+b.title; i.loading='lazy'; i.width=300; i.height=400; a.append(i); }
+  else a.append(el('div','thumb'+(b.activity?' activity':''), b.title));
+  const link = el('a','btn', b.label || 'Get the free PDF'); link.href=b.pdf; link.setAttribute('download','');
+  const cls={'4–6':'a46','7–9':'a79','10–13':'a1013'}[b.age]||'';
+  const pill=el('span','age-pill '+cls,'Ages '+b.age+(b.pages?' · '+b.pages+' pages':''));
+  a.append(pill, el('h3','',b.title), el('p','sum',b.summary||b.topic), link);
+  return a;
+}
+function coming(age){const [e,t,d]=AGES[age]; const c=el('article','coming'); const em=el('div','emoji',e); em.setAttribute('aria-hidden','true'); c.append(em, el('strong','',t), document.createTextNode(d+' are coming soon.')); return c}
+function render(){
+  grid.textContent='';
+  const shown = items.filter(b => current==='all' || b.age===current);
+  shown.forEach(b => grid.append(card(b)));
+  Object.keys(AGES).filter(a => (current==='all' || a===current) && !items.some(b => b.age===a)).forEach(a => grid.append(coming(a)));
+}
+function setAge(age){
+  current = age;
+  document.querySelectorAll('#age-filters button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.age===age)));
+  render();
+}
+document.querySelectorAll('#age-filters button').forEach(b => b.addEventListener('click', () => setAge(b.dataset.age)));
+document.querySelectorAll('[data-jump]').forEach(a => a.addEventListener('click', () => setAge(a.dataset.jump)));
+function load(list){ items = list.map(b => ({slug:b.slug,title:b.title,age:norm(b.age_range),topic:b.topic,summary:b.summary,pages:b.pages,pdf:b.pdf,cover:b.cover})).concat(PRINTABLES); render(); }
+fetch('ebooks/library.json').then(r => r.json()).then(l => load(l.ebooks || [])).catch(() => load(FALLBACK));
+</script>
+</body>
+</html>
