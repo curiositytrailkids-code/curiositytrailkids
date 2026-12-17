@@ -92,6 +92,28 @@ footer a{color:var(--yellow)}
 @media(max-width:760px){.nav-wrap{flex-wrap:wrap}.nav-links{gap:14px;font-size:.92rem}.hero{grid-template-columns:1fr;text-align:center;padding-top:42px;gap:28px}.hero-copy{margin-left:auto;margin-right:auto}.actions{justify-content:center}.hero-art{max-width:300px}.featured{grid-template-columns:1fr;text-align:center}.featured-cover{max-width:190px;margin:auto}.age-grid{grid-template-columns:repeat(2,1fr)}.together{grid-template-columns:1fr}.library{padding:24px 16px}}
 @media(max-width:420px){.nav-links{width:100%;justify-content:center}.hero h1{font-size:2.65rem}.age-card{padding:15px 8px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+
+/* --- kid and parent upgrade --- */
+.hero-art{position:relative}
+.bubble{position:absolute;left:-26px;bottom:34px;background:#fff;color:var(--navy);font:400 1.15rem/1.2 var(--heavy);padding:12px 18px;border:3px solid var(--navy);border-radius:20px 20px 20px 4px;transform:rotate(-3deg);box-shadow:4px 4px 0 var(--yellow);max-width:190px}
+.perks{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:-34px 0 0;position:relative;z-index:2}
+.perk{background:#fff;border:3px solid var(--navy);border-radius:18px;padding:14px 12px;text-align:center;box-shadow:4px 4px 0 var(--navy)}
+.perk b{display:block;font:400 1.05rem var(--heavy);color:var(--navy)}.perk span{font-size:.85rem;color:var(--muted)}
+.btn{font-size:1.05rem;padding:14px 26px;border:3px solid var(--navy)}
+.btn-yellow{box-shadow:4px 4px 0 var(--navy)}
+.age-card{transition:transform .18s}.age-card:hover{transform:translateY(-6px) rotate(-1deg)}
+.age-card:nth-child(1){background:#e8f1fc}.age-card:nth-child(2){background:#ffe9e4}.age-card:nth-child(3){background:#f1eaff}.age-card:nth-child(4){background:#e2f5ea}
+.age-art{width:96px;height:96px;object-fit:contain;display:block;margin:0 auto}
+.age-art+.emoji{display:none}
+.book-card{border:3px solid var(--navy);border-radius:22px;box-shadow:5px 5px 0 var(--navy);transition:transform .18s}
+.book-card:hover{transform:translateY(-4px)}
+.book-card img{object-fit:cover}
+.age-pill{align-self:flex-start;margin-top:12px;border-radius:99px;padding:4px 12px;font-size:.8rem;font-weight:900;color:#fff;background:var(--blue)}
+.age-pill.a46{background:var(--fox)}.age-pill.a79{background:var(--plum)}.age-pill.a1013{background:var(--leaf)}
+.book-card h3{margin-top:8px}
+.book-card .sum{font-size:.9rem;color:var(--muted);margin:0 0 12px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.book-card .btn{background:var(--fox);font-size:1rem;padding:11px 14px}
+@media(max-width:760px){.perks{grid-template-columns:repeat(2,1fr);margin-top:-24px}.bubble{left:0;bottom:8px;font-size:1rem}}
 </style>
 </head>
 <body>
@@ -109,24 +131,30 @@ footer a{color:var(--yellow)}
       <p class="hero-copy">Follow Pip the Fox on a trail of playful ebooks made for curious kids ages 3–13. Read a story, try something new, and let the questions lead the way.</p>
       <div class="actions"><a class="btn btn-yellow" href="#books">Explore our books <span aria-hidden="true">→</span></a><a class="btn btn-light" href="#ages">Find your age group</a></div>
     </div>
-    <div class="hero-art"><img src="img/pip-and-the-map-cover.jpg" width="800" height="1200" alt="Pip the orange fox holding a map in a sunny forest beside a treehouse"></div>
+    <div class="hero-art"><img src="img/pip-and-the-map-cover.jpg" width="800" height="1200" alt="Pip the orange fox holding a map in a sunny forest beside a treehouse"><div class="bubble">Hi! I’m Pip. Ready to explore?</div></div>
   </section>
 </header>
 <main>
+  <div class="perks" aria-label="Why families like our books">
+    <div class="perk"><b>Free PDFs</b><span>Download in one tap</span></div>
+    <div class="perk"><b>No sign-up</b><span>Just open and read</span></div>
+    <div class="perk"><b>Print or tablet</b><span>Draw right on the pages</span></div>
+    <div class="perk"><b>Read together</b><span>Made to share with a grown-up</span></div>
+  </div>
   <section class="section" id="books">
     <div class="section-heading"><h2>Start your next adventure</h2><p>Meet our featured free sample and take the first step along the Curiosity Trail.</p></div>
     <div class="featured">
       <img class="featured-cover" src="img/pip-and-the-map-cover.jpg" width="250" height="375" alt="Illustrated cover art for Pip and the Map">
-      <div><span class="pill">FREE SAMPLE · AGES 4–6</span><h3>Pip and the Map</h3><p>Join Pip for a little reading adventure. A playful short-a phonics sample for early readers to enjoy with a grown-up.</p><a class="btn btn-yellow" href="ebooks/pip-and-the-map/Pip_and_the_Map.pdf" download>Download the free sample ↓</a></div>
+      <div><span class="pill">FREE SAMPLE · AGES 4–6</span><h3>Pip and the Map</h3><p>Join Pip for a little reading adventure. A playful short-a phonics sample for early readers to enjoy with a grown-up.</p><a class="btn btn-yellow" href="ebooks/pip-and-the-map/Pip_and_the_Map.pdf" download>Get the free book ↓</a></div>
     </div>
   </section>
   <section class="section" id="ages">
     <div class="section-heading"><h2>A trail for every age</h2><p>Choose an age group to discover stories, activities and ideas made for growing minds.</p></div>
     <div class="age-grid">
-      <a class="age-card" href="#library" data-jump="3"><div class="emoji" aria-hidden="true">🧸</div><h3>Age 3</h3><p>First words, colours &amp; bedtime</p></a>
-      <a class="age-card" href="#library" data-jump="4–6"><div class="emoji" aria-hidden="true">🦊</div><h3>Ages 4–6</h3><p>Phonics, numbers &amp; nature</p></a>
-      <a class="age-card" href="#library" data-jump="7–9"><div class="emoji" aria-hidden="true">🧩</div><h3>Ages 7–9</h3><p>Adventure, puzzles &amp; science</p></a>
-      <a class="age-card" href="#library" data-jump="10–13"><div class="emoji" aria-hidden="true">🔍</div><h3>Ages 10–13</h3><p>Mysteries, history &amp; projects</p></a>
+      <a class="age-card" href="#library" data-jump="3"><img class="age-art" src="img/age-3.png" alt="" width="96" height="96" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="emoji" aria-hidden="true">🧸</div><h3>Age 3</h3><p>First words, colours &amp; bedtime</p></a>
+      <a class="age-card" href="#library" data-jump="4–6"><img class="age-art" src="img/age-4-6.png" alt="" width="96" height="96" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="emoji" aria-hidden="true">🦊</div><h3>Ages 4–6</h3><p>Phonics, numbers &amp; nature</p></a>
+      <a class="age-card" href="#library" data-jump="7–9"><img class="age-art" src="img/age-7-9.png" alt="" width="96" height="96" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="emoji" aria-hidden="true">🧩</div><h3>Ages 7–9</h3><p>Adventure, puzzles &amp; science</p></a>
+      <a class="age-card" href="#library" data-jump="10–13"><img class="age-art" src="img/age-10-13.png" alt="" width="96" height="96" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="emoji" aria-hidden="true">🔍</div><h3>Ages 10–13</h3><p>Mysteries, history &amp; projects</p></a>
     </div>
   </section>
   <section class="library" id="library" aria-labelledby="library-title">
@@ -151,7 +179,7 @@ footer a{color:var(--yellow)}
 <script>
 document.getElementById('year').textContent = new Date().getFullYear();
 // Books and their covers come from ebooks/library.json, so new books appear after the build. Extra printables are listed here.
-const PRINTABLES = [{title:'Pip’s Letter Tracing Workbook',age:'4–6',topic:'Trace letters A to Z on paper or iPad',pdf:'downloads/Pip-Letter-Tracing-Workbook.pdf',cover:'img/pip-letter-tracing-workbook-cover.jpg',label:'Download workbook',activity:true}];
+const PRINTABLES = [{title:'Pip’s Letter Tracing Workbook',age:'4–6',topic:'Trace letters A to Z on paper or iPad',summary:'Trace letters A to Z on paper or on an iPad with Pip the Fox.',pages:29,pdf:'downloads/Pip-Letter-Tracing-Workbook.pdf',cover:'img/pip-letter-tracing-workbook-cover.jpg',label:'Download workbook',activity:true}];
 const FALLBACK = [{slug:'pip-and-the-map',title:'Pip and the Map',age_range:'4-6',topic:'Short a sounds',pdf:'ebooks/pip-and-the-map/Pip_and_the_Map.pdf',cover:'ebooks/pip-and-the-map/cover.jpg'}];
 const AGES = {'3':['🌙','Age 3 adventures','First words and cosy stories'],'4–6':['🦊','Ages 4–6 adventures','Phonics, numbers and nature'],'7–9':['🧩','Ages 7–9 adventures','Puzzles, science and new journeys'],'10–13':['🏰','Ages 10–13 adventures','Mysteries, history and projects']};
 let items = [], current = 'all';
@@ -162,8 +190,10 @@ function card(b){
   const a = el('article','book-card');
   if (b.cover) { const i=el('img'); i.src=b.cover; i.alt='Cover of '+b.title; i.loading='lazy'; i.width=300; i.height=400; a.append(i); }
   else a.append(el('div','thumb'+(b.activity?' activity':''), b.title));
-  const link = el('a','btn', b.label || 'Download free PDF'); link.href=b.pdf; link.setAttribute('download','');
-  a.append(el('h3','',b.title), el('p','','Ages '+b.age+' · '+b.topic), link);
+  const link = el('a','btn', b.label || 'Get the free PDF'); link.href=b.pdf; link.setAttribute('download','');
+  const cls={'4–6':'a46','7–9':'a79','10–13':'a1013'}[b.age]||'';
+  const pill=el('span','age-pill '+cls,'Ages '+b.age+(b.pages?' · '+b.pages+' pages':''));
+  a.append(pill, el('h3','',b.title), el('p','sum',b.summary||b.topic), link);
   return a;
 }
 function coming(age){const [e,t,d]=AGES[age]; const c=el('article','coming'); const em=el('div','emoji',e); em.setAttribute('aria-hidden','true'); c.append(em, el('strong','',t), document.createTextNode(d+' are coming soon.')); return c}
@@ -180,7 +210,7 @@ function setAge(age){
 }
 document.querySelectorAll('#age-filters button').forEach(b => b.addEventListener('click', () => setAge(b.dataset.age)));
 document.querySelectorAll('[data-jump]').forEach(a => a.addEventListener('click', () => setAge(a.dataset.jump)));
-function load(list){ items = list.map(b => ({slug:b.slug,title:b.title,age:norm(b.age_range),topic:b.topic,pdf:b.pdf,cover:b.cover})).concat(PRINTABLES); render(); }
+function load(list){ items = list.map(b => ({slug:b.slug,title:b.title,age:norm(b.age_range),topic:b.topic,summary:b.summary,pages:b.pages,pdf:b.pdf,cover:b.cover})).concat(PRINTABLES); render(); }
 fetch('ebooks/library.json').then(r => r.json()).then(l => load(l.ebooks || [])).catch(() => load(FALLBACK));
 </script>
 </body>
