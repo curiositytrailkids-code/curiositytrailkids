@@ -54,6 +54,28 @@
       "pages": 10,
       "pdf": "ebooks/pip-and-the-secret-of-the-whispering-woods/Pip_and_the_Secret_of_the_Whispering_Woods.pdf",
       "cover": "ebooks/pip-and-the-secret-of-the-whispering-woods/cover-auto.jpg"
+    },
+    {
+      "slug": "pips-encyclopedia-of-whys-life-around-us",
+      "title": "Pip's Encyclopedia of Whys: Life Around Us",
+      "age_range": "7-9",
+      "category": "Explore",
+      "topic": "The human body, animals and plants",
+      "summary": "Why does our heart beat? Why do cats purr? Why are leaves green? Pip answers 36 big questions about the human body, animals and plants, with curious facts and things to try.",
+      "pages": 21,
+      "pdf": "ebooks/pips-encyclopedia-of-whys-life-around-us/Pip_s_Encyclopedia_of_Whys_Life_Around_Us.pdf",
+      "cover": "ebooks/pips-encyclopedia-of-whys-life-around-us/cover-auto.jpg"
+    },
+    {
+      "slug": "pips-encyclopedia-of-whys-space-and-earth",
+      "title": "Pip's Encyclopedia of Whys: Space and Earth",
+      "age_range": "10-13",
+      "category": "Explore",
+      "topic": "Space, astronomy and our planet",
+      "summary": "Why does the Sun shine? Why do stars twinkle? Why do earthquakes happen? Pip answers 36 big questions about space, the night sky and planet Earth, with science facts and experiments to try.",
+      "pages": 21,
+      "pdf": "ebooks/pips-encyclopedia-of-whys-space-and-earth/Pip_s_Encyclopedia_of_Whys_Space_and_Earth.pdf",
+      "cover": "ebooks/pips-encyclopedia-of-whys-space-and-earth/cover.jpg"
     }
   ]
 }
