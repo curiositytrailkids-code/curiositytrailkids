@@ -1,0 +1,103 @@
+name: Update sitemap
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'ebooks/**'
+      - 'downloads/**'
+      - 'index.html'
+      - 'library.html'
+      - 'sitemap.xml'
+  workflow_dispatch:   # allows manual run from the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  sitemap:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Generate sitemap.xml
+        run: |
+          python3 << 'EOF'
+          import json
+          import datetime
+          from pathlib import Path
+
+          BASE = "https://curiositytrailkids-code.github.io/curiositytrailkids"
+          today = datetime.date.today().isoformat()
+
+          urls = [
+              {"loc": f"{BASE}/", "priority": "1.0", "changefreq": "weekly"},
+              {"loc": f"{BASE}/library.html", "priority": "0.9", "changefreq": "weekly"},
+          ]
+
+          # Add books from library.json if it exists
+          lib_path = Path("ebooks/library.json")
+          if lib_path.exists():
+              data = json.loads(lib_path.read_text(encoding="utf-8"))
+              for book in data.get("ebooks", []):
+                  pdf = book.get("pdf")
+                  if pdf:
+                      loc = f"{BASE}/{pdf.lstrip('/')}"
+                      urls.append({
+                          "loc": loc,
+                          "priority": "0.8",
+                          "changefreq": "monthly"
+                      })
+
+          # Always include known printables / featured PDFs
+          known_pdfs = [
+              "ebooks/pip-and-the-map/Pip_and_the_Map.pdf",
+              "downloads/Pip-Letter-Tracing-Workbook.pdf",
+          ]
+          for pdf in known_pdfs:
+              loc = f"{BASE}/{pdf}"
+              if not any(u["loc"] == loc for u in urls):
+                  urls.append({
+                      "loc": loc,
+                      "priority": "0.7",
+                      "changefreq": "monthly"
+                  })
+
+          # Deduplicate while preserving order
+          seen = set()
+          unique = []
+          for u in urls:
+              if u["loc"] not in seen:
+                  seen.add(u["loc"])
+                  unique.append(u)
+
+          lines = [
+              '<?xml version="1.0" encoding="UTF-8"?>',
+              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+          ]
+          for u in unique:
+              lines.append("  <url>")
+              lines.append(f"    <loc>{u['loc']}</loc>")
+              lines.append(f"    <lastmod>{today}</lastmod>")
+              lines.append(f"    <changefreq>{u['changefreq']}</changefreq>")
+              lines.append(f"    <priority>{u['priority']}</priority>")
+              lines.append("  </url>")
+          lines.append("</urlset>")
+          lines.append("")
+
+          Path("sitemap.xml").write_text("\n".join(lines), encoding="utf-8")
+          print(f"sitemap.xml written with {len(unique)} URLs")
+          EOF
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sitemap.xml
+          if git diff --staged --quiet; then
+            echo "No changes to sitemap.xml"
+          else
+            git commit -m "chore: update sitemap.xml [skip ci]"
+            git push
+          fi
