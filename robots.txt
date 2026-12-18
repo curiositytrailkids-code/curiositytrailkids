@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://curiositytrailkids-code.github.io/curiositytrailkids/sitemap.xml
