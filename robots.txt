@@ -1,4 +1,15 @@
+# Curiosity Trail Kids – robots.txt
+# https://curiositytrailkids-code.github.io/curiositytrailkids/
+
 User-agent: *
 Allow: /
 
+# Sitemap location
 Sitemap: https://curiositytrailkids-code.github.io/curiositytrailkids/sitemap.xml
+
+# Optional: be friendly to major crawlers (usually not required)
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
