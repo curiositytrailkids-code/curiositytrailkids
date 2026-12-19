@@ -4,78 +4,106 @@
       "slug": "pip-and-the-big-i",
       "title": "Pip and the Big i",
       "age_range": "4-6",
+      "age_label": "Ages 4–6",
       "category": "Reading",
+      "type": "Phonics reader",
       "topic": "Short i sounds and tracing the letter i",
       "summary": "Join Pip the Fox in three tiny stories full of short i words like dig, pig and big. Read along, trace the letter i with your finger and earn a Super Reader certificate.",
       "pages": 12,
       "pdf": "ebooks/pip-and-the-big-i/Pip_and_the_Big_i.pdf",
-      "cover": "ebooks/pip-and-the-big-i/cover-auto.jpg"
+      "cover": "ebooks/pip-and-the-big-i/cover-auto.jpg",
+      "featured": false,
+      "status": "published"
     },
     {
       "slug": "pip-and-the-little-blue-bird",
       "title": "Pip and the Little Blue Bird",
       "age_range": "3",
+      "age_label": "Age 3",
       "category": "Reading",
+      "type": "Picture story",
       "topic": "First words, colours and friendship",
       "summary": "Pip the Fox helps a little blue bird find its way home. A cosy picture story with colours, animal sounds and lots of words to say out loud.",
       "pages": 10,
       "pdf": "ebooks/pip-and-the-little-blue-bird/Pip_and_the_Little_Blue_Bird.pdf",
-      "cover": "ebooks/pip-and-the-little-blue-bird/cover-auto.jpg"
+      "cover": "ebooks/pip-and-the-little-blue-bird/cover-auto.jpg",
+      "featured": false,
+      "status": "published"
     },
     {
       "slug": "pip-and-the-map",
       "title": "Pip and the Map",
       "age_range": "4-6",
+      "age_label": "Ages 4–6",
       "category": "Reading",
+      "type": "Phonics reader",
       "topic": "Short a sounds",
       "summary": "Join Pip the Fox in three tiny stories full of short a words like map, hat and van. Read along, play sound games and earn a Super Reader certificate.",
       "pages": 11,
       "pdf": "ebooks/pip-and-the-map/Pip_and_the_Map.pdf",
-      "cover": "ebooks/pip-and-the-map/cover.jpg"
+      "cover": "ebooks/pip-and-the-map/cover.jpg",
+      "featured": true,
+      "status": "published"
     },
     {
       "slug": "pip-and-the-missing-star-signal",
       "title": "Pip and the Missing Star Signal",
       "age_range": "10-13",
+      "age_label": "Ages 10–13",
       "category": "Explore",
+      "type": "Mystery",
       "topic": "Mystery, science and problem-solving",
       "summary": "The light on Starwatch Hill has gone dark. Pip and his cousin Rowan use evidence, an experiment and a little science to find out why. A short mystery about solar power and how to solve problems.",
       "pages": 11,
       "pdf": "ebooks/pip-and-the-missing-star-signal/Pip_and_the_Missing_Star_Signal.pdf",
-      "cover": "ebooks/pip-and-the-missing-star-signal/cover-auto.jpg"
+      "cover": "ebooks/pip-and-the-missing-star-signal/cover-auto.jpg",
+      "featured": false,
+      "status": "published"
     },
     {
       "slug": "pip-and-the-secret-of-the-whispering-woods",
       "title": "Pip and the Secret of the Whispering Woods",
       "age_range": "7-9",
+      "age_label": "Ages 7–9",
       "category": "Adventures",
+      "type": "Mystery",
       "topic": "Mystery, courage and curiosity",
       "summary": "Pip and Luna the Rabbit follow three clues into the Whispering Woods to find out why the forest is making strange sounds. A short chapter mystery about noticing details.",
       "pages": 10,
       "pdf": "ebooks/pip-and-the-secret-of-the-whispering-woods/Pip_and_the_Secret_of_the_Whispering_Woods.pdf",
-      "cover": "ebooks/pip-and-the-secret-of-the-whispering-woods/cover-auto.jpg"
+      "cover": "ebooks/pip-and-the-secret-of-the-whispering-woods/cover-auto.jpg",
+      "featured": false,
+      "status": "published"
     },
     {
       "slug": "pips-encyclopedia-of-whys-life-around-us",
       "title": "Pip's Encyclopedia of Whys: Life Around Us",
       "age_range": "7-9",
+      "age_label": "Ages 7–9",
       "category": "Explore",
+      "type": "Encyclopedia",
       "topic": "The human body, animals and plants",
       "summary": "Why does our heart beat? Why do cats purr? Why are leaves green? Pip answers 36 big questions about the human body, animals and plants, with curious facts and things to try.",
       "pages": 21,
       "pdf": "ebooks/pips-encyclopedia-of-whys-life-around-us/Pip_s_Encyclopedia_of_Whys_Life_Around_Us.pdf",
-      "cover": "ebooks/pips-encyclopedia-of-whys-life-around-us/cover-auto.jpg"
+      "cover": "ebooks/pips-encyclopedia-of-whys-life-around-us/cover-auto.jpg",
+      "featured": false,
+      "status": "published"
     },
     {
       "slug": "pips-encyclopedia-of-whys-space-and-earth",
       "title": "Pip's Encyclopedia of Whys: Space and Earth",
       "age_range": "10-13",
+      "age_label": "Ages 10–13",
       "category": "Explore",
+      "type": "Encyclopedia",
       "topic": "Space, astronomy and our planet",
       "summary": "Why does the Sun shine? Why do stars twinkle? Why do earthquakes happen? Pip answers 36 big questions about space, the night sky and planet Earth, with science facts and experiments to try.",
       "pages": 21,
       "pdf": "ebooks/pips-encyclopedia-of-whys-space-and-earth/Pip_s_Encyclopedia_of_Whys_Space_and_Earth.pdf",
-      "cover": "ebooks/pips-encyclopedia-of-whys-space-and-earth/cover.jpg"
+      "cover": "ebooks/pips-encyclopedia-of-whys-space-and-earth/cover.jpg",
+      "featured": false,
+      "status": "published"
     }
   ]
 }
