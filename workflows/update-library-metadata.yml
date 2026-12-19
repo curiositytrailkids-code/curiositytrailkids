@@ -1,11 +1,7 @@
 name: Update library metadata
 
 on:
-  workflow_dispatch:  # run manually from Actions tab
-  push:
-    paths:
-      - 'ebooks/library.json'
-      - 'scripts/update_library_metadata.py'
+  workflow_dispatch:
 
 permissions:
   contents: write
