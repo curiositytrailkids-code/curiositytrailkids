@@ -483,12 +483,17 @@ const norm = a => String(a).replace("-", "–");
 function el(tag, cls, text) {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
-  if (text) e.textContent = text;
+  if (text != null && text !== "") e.textContent = text;
   return e;
+}
+
+function thumbFor(title) {
+  return el("div", "thumb", title);
 }
 
 function card(b) {
   const a = el("article", "book-card");
+
   if (b.cover) {
     const i = el("img");
     i.src = b.cover;
@@ -496,9 +501,12 @@ function card(b) {
     i.loading = "lazy";
     i.width = 300;
     i.height = 400;
+    i.onerror = function () {
+      this.replaceWith(thumbFor(b.title));
+    };
     a.append(i);
   } else {
-    a.append(el("div", "thumb", b.title));
+    a.append(thumbFor(b.title));
   }
 
   const pills = el("div", "pills");
@@ -548,6 +556,21 @@ function setAge(age) {
   render();
 }
 
+function updateAgeCounts() {
+  const counts = { "3": 0, "4–6": 0, "7–9": 0, "10–13": 0 };
+  items.forEach(b => {
+    if (counts[b.age] != null) counts[b.age] += 1;
+  });
+
+  document.querySelectorAll(".age[data-jump]").forEach(cardEl => {
+    const age = cardEl.getAttribute("data-jump");
+    const metaLeft = cardEl.querySelector(".meta span");
+    if (!metaLeft) return;
+    const n = counts[age] || 0;
+    metaLeft.textContent = n === 0 ? "Coming soon" : (n === 1 ? "1 book" : n + " books");
+  });
+}
+
 document.querySelectorAll("#age-filters button").forEach(b => {
   b.addEventListener("click", () => setAge(b.dataset.age));
 });
@@ -565,12 +588,14 @@ function load(list) {
     summary: b.summary,
     pages: b.pages,
     pdf: b.pdf,
-    cover: b.cover,
+    cover: b.cover || null,
     type: b.type || null,
     featured: !!b.featured,
     label: b.label || null
   })).concat(PRINTABLES);
+
   render();
+  updateAgeCounts();
 }
 
 fetch("ebooks/library.json")
