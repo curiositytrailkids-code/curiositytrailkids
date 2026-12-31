@@ -84,6 +84,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+
 <style>
 :root{
   --green:#234C3D;
@@ -135,7 +136,7 @@ h1{font:600 clamp(1.8rem,4vw,2.6rem)/1.15 var(--serif);color:var(--green);margin
 .pill.type{background:#fbe9de;color:var(--rust)}
 .lead{color:var(--muted);margin:0 0 18px;max-width:36em}
 .actions{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:99px;padding:12px 22px;font:700 1rem var(--sans);text-decoration:none;border:2px solid transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:99px;padding:12px 22px;font:700 1rem var(--sans);text-decoration:none;border:2px solid transparent;cursor:pointer;background:transparent}
 .btn-dark{background:var(--green);color:#fff;border-color:var(--green)}
 .btn-line{background:transparent;color:var(--green);border-color:var(--orange)}
 .panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px 24px;margin:0 0 22px}
@@ -146,6 +147,101 @@ footer a{color:#eedcb0}
 @media(max-width:700px){
   .hero{grid-template-columns:1fr}
   .cover{max-width:200px}
+}
+
+/* Print-friendly styles */
+@media print {
+  @page { margin: 16mm; }
+
+  html, body {
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 12pt;
+    line-height: 1.45;
+  }
+
+  header.top,
+  .nav,
+  .actions,
+  footer {
+    display: none !important;
+  }
+
+  .wrap {
+    max-width: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .crumbs {
+    color: #333 !important;
+    padding-top: 0;
+    margin-bottom: 12px;
+  }
+
+  .hero {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 16px;
+    padding: 0 0 12px;
+    align-items: start;
+  }
+
+  .cover {
+    max-width: 140px;
+    border: 1px solid #ccc;
+    border-radius: 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  h1 {
+    color: #000 !important;
+    font-size: 20pt;
+  }
+
+  .lead,
+  .panel p,
+  .panel li {
+    color: #000 !important;
+  }
+
+  .pills { gap: 6px; }
+
+  .pill {
+    border: 1px solid #444;
+    background: #fff !important;
+    color: #000 !important;
+    border-radius: 0;
+    padding: 2px 8px;
+  }
+
+  .panel {
+    background: #fff !important;
+    border: 1px solid #ccc;
+    border-radius: 0;
+    padding: 12px 0;
+    margin: 0 0 10px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .panel h2 {
+    color: #000 !important;
+    font-size: 13pt;
+    margin-bottom: 6px;
+  }
+
+  a {
+    color: #000 !important;
+    text-decoration: none;
+  }
+
+  .hero,
+  .panel {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
 }
 </style>
 </head>
@@ -189,6 +285,7 @@ footer a{color:#eedcb0}
       <div class="actions">
         <a class="btn btn-dark" href="../ebooks/pip-and-the-map/Pip_and_the_Map.pdf" download>↓ Download free PDF</a>
         <a class="btn btn-line" href="../library.html">Back to library</a>
+        <button class="btn btn-line" type="button" onclick="window.print()">Print page</button>
       </div>
     </div>
   </section>
