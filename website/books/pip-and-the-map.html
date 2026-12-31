@@ -5,19 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#234C3D">
 <title>Pip and the Map – Free Phonics Ebook (Ages 4–6) | Curiosity Trail Kids</title>
-<meta name="description" content="Free short-a phonics ebook for ages 4–6. Read Pip and the Map with your child—download the PDF, no sign-up.">
+<meta name="description" content="Free short-a phonics ebook for ages 4–6. Read Pip and the Map with your child—download the PDF, no sign-up. Includes simple short-a practice games.">
 <link rel="canonical" href="https://curiositytrailkids-code.github.io/curiositytrailkids/books/pip-and-the-map.html">
 <meta name="robots" content="index,follow,max-image-preview:large">
 
 <meta property="og:type" content="book">
 <meta property="og:site_name" content="Curiosity Trail Kids">
 <meta property="og:title" content="Pip and the Map – Free Phonics Ebook">
-<meta property="og:description" content="Free short-a phonics ebook for ages 4–6. Download the PDF, no sign-up.">
+<meta property="og:description" content="Free short-a phonics ebook for ages 4–6. Download the PDF and try short-a practice games.">
 <meta property="og:url" content="https://curiositytrailkids-code.github.io/curiositytrailkids/books/pip-and-the-map.html">
 <meta property="og:image" content="https://curiositytrailkids-code.github.io/curiositytrailkids/img/pip-and-the-map-cover.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Pip and the Map – Free Phonics Ebook">
-<meta name="twitter:description" content="Free short-a phonics ebook for ages 4–6. Download the PDF, no sign-up.">
+<meta name="twitter:description" content="Free short-a phonics ebook for ages 4–6. Download the PDF and try short-a practice games.">
 <meta name="twitter:image" content="https://curiositytrailkids-code.github.io/curiositytrailkids/img/pip-and-the-map-cover.jpg">
 
 <script type="application/ld+json">
@@ -136,12 +136,31 @@ h1{font:600 clamp(1.8rem,4vw,2.6rem)/1.15 var(--serif);color:var(--green);margin
 .pill.type{background:#fbe9de;color:var(--rust)}
 .lead{color:var(--muted);margin:0 0 18px;max-width:36em}
 .actions{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:99px;padding:12px 22px;font:700 1rem var(--sans);text-decoration:none;border:2px solid transparent;cursor:pointer;background:transparent}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  border-radius:99px;padding:12px 22px;font:700 1rem var(--sans);
+  text-decoration:none;border:2px solid transparent;cursor:pointer;background:transparent
+}
 .btn-dark{background:var(--green);color:#fff;border-color:var(--green)}
 .btn-line{background:transparent;color:var(--green);border-color:var(--orange)}
 .panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px 24px;margin:0 0 22px}
 .panel h2{font:600 1.25rem var(--serif);color:var(--green);margin:0 0 8px}
 .panel p,.panel li{margin:0 0 8px;color:var(--ink)}
+
+.game,.letters{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.word-btn,.letter-btn{
+  border:2px solid var(--green);background:var(--paper);color:var(--green);
+  font:700 1rem var(--sans);border-radius:999px;padding:10px 16px;cursor:pointer
+}
+.word-btn.correct{background:#e8efe9;border-color:#2f5c4a}
+.word-btn.wrong{opacity:.45;text-decoration:line-through}
+.game-msg{color:var(--muted);min-height:1.4em}
+.builder .slots{display:flex;gap:10px;margin:12px 0}
+.slot{
+  width:48px;height:48px;border:2px dashed var(--line);border-radius:12px;
+  display:grid;place-items:center;font:700 1.2rem var(--serif);color:var(--green);background:#fff
+}
+
 footer{background:var(--green);color:#d8e4dc;padding:28px;text-align:center;margin-top:40px}
 footer a{color:#eedcb0}
 @media(max-width:700px){
@@ -149,99 +168,20 @@ footer a{color:#eedcb0}
   .cover{max-width:200px}
 }
 
-/* Print-friendly styles */
 @media print {
   @page { margin: 16mm; }
-
-  html, body {
-    background: #fff !important;
-    color: #000 !important;
-    font-size: 12pt;
-    line-height: 1.45;
-  }
-
-  header.top,
-  .nav,
-  .actions,
-  footer {
-    display: none !important;
-  }
-
-  .wrap {
-    max-width: none;
-    padding: 0;
-    margin: 0;
-  }
-
-  .crumbs {
-    color: #333 !important;
-    padding-top: 0;
-    margin-bottom: 12px;
-  }
-
-  .hero {
-    display: grid;
-    grid-template-columns: 140px 1fr;
-    gap: 16px;
-    padding: 0 0 12px;
-    align-items: start;
-  }
-
-  .cover {
-    max-width: 140px;
-    border: 1px solid #ccc;
-    border-radius: 0;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-  }
-
-  h1 {
-    color: #000 !important;
-    font-size: 20pt;
-  }
-
-  .lead,
-  .panel p,
-  .panel li {
-    color: #000 !important;
-  }
-
-  .pills { gap: 6px; }
-
-  .pill {
-    border: 1px solid #444;
-    background: #fff !important;
-    color: #000 !important;
-    border-radius: 0;
-    padding: 2px 8px;
-  }
-
-  .panel {
-    background: #fff !important;
-    border: 1px solid #ccc;
-    border-radius: 0;
-    padding: 12px 0;
-    margin: 0 0 10px;
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
-
-  .panel h2 {
-    color: #000 !important;
-    font-size: 13pt;
-    margin-bottom: 6px;
-  }
-
-  a {
-    color: #000 !important;
-    text-decoration: none;
-  }
-
-  .hero,
-  .panel {
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
+  html, body { background:#fff !important; color:#000 !important; font-size:12pt; line-height:1.45; }
+  header.top, .nav, .actions, footer, #practice, #build { display:none !important; }
+  .wrap { max-width:none; padding:0; margin:0; }
+  .crumbs { color:#333 !important; padding-top:0; margin-bottom:12px; }
+  .hero { display:grid; grid-template-columns:140px 1fr; gap:16px; padding:0 0 12px; }
+  .cover { max-width:140px; border:1px solid #ccc; border-radius:0; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+  h1 { color:#000 !important; font-size:20pt; }
+  .lead, .panel p, .panel li { color:#000 !important; }
+  .pill { border:1px solid #444; background:#fff !important; color:#000 !important; border-radius:0; }
+  .panel { background:#fff !important; border:1px solid #ccc; border-radius:0; padding:12px 0; break-inside:avoid; page-break-inside:avoid; }
+  .panel h2 { color:#000 !important; font-size:13pt; }
+  a { color:#000 !important; text-decoration:none; }
 }
 </style>
 </head>
@@ -314,6 +254,48 @@ footer a{color:#eedcb0}
       <li>Optional: print a page for pointing and tracing.</li>
     </ol>
   </section>
+
+  <section class="panel" id="practice">
+    <h2>Try a short‑a sound game</h2>
+    <p>Tap the words that have the short <strong>a</strong> sound (like in <em>map</em> and <em>hat</em>).</p>
+    <div class="game" id="sound-game">
+      <button type="button" class="word-btn" data-ok="1">map</button>
+      <button type="button" class="word-btn" data-ok="1">hat</button>
+      <button type="button" class="word-btn" data-ok="0">tree</button>
+      <button type="button" class="word-btn" data-ok="1">van</button>
+      <button type="button" class="word-btn" data-ok="0">book</button>
+      <button type="button" class="word-btn" data-ok="1">cat</button>
+    </div>
+    <p class="game-msg" id="game-msg" aria-live="polite">Find the short‑a words.</p>
+    <button type="button" class="btn btn-line" id="reset-game">Play again</button>
+  </section>
+
+  <section class="panel" id="build">
+    <h2>Build a short‑a word</h2>
+    <p>Choose letters to make a word. Then check it.</p>
+    <div class="builder">
+      <div class="slots" aria-label="Word letters">
+        <span class="slot" id="s1">_</span>
+        <span class="slot" id="s2">_</span>
+        <span class="slot" id="s3">_</span>
+      </div>
+      <div class="letters">
+        <button type="button" class="letter-btn">m</button>
+        <button type="button" class="letter-btn">a</button>
+        <button type="button" class="letter-btn">p</button>
+        <button type="button" class="letter-btn">h</button>
+        <button type="button" class="letter-btn">t</button>
+        <button type="button" class="letter-btn">v</button>
+        <button type="button" class="letter-btn">n</button>
+        <button type="button" class="letter-btn">c</button>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn btn-dark" id="check-word">Check word</button>
+        <button type="button" class="btn btn-line" id="clear-word">Clear</button>
+      </div>
+      <p class="game-msg" id="build-msg" aria-live="polite">Make map, hat, van, or cat.</p>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -324,5 +306,75 @@ footer a{color:#eedcb0}
     © Curiosity Trail Kids
   </div>
 </footer>
+
+<script>
+(function () {
+  const msg = document.getElementById("game-msg");
+  const buttons = [...document.querySelectorAll("#sound-game .word-btn")];
+  let found = 0;
+  const total = buttons.filter(b => b.dataset.ok === "1").length;
+
+  buttons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (btn.dataset.ok === "1") {
+        if (!btn.classList.contains("correct")) {
+          btn.classList.add("correct");
+          found += 1;
+          msg.textContent = found === total
+            ? "Great job! You found all the short‑a words."
+            : "Yes! That has the short‑a sound.";
+        }
+      } else {
+        btn.classList.add("wrong");
+        msg.textContent = "Not that one. Listen for a as in map.";
+      }
+    });
+  });
+
+  document.getElementById("reset-game").addEventListener("click", () => {
+    found = 0;
+    buttons.forEach(b => b.classList.remove("correct", "wrong"));
+    msg.textContent = "Find the short‑a words.";
+  });
+
+  const allowed = new Set(["map", "hat", "van", "cat"]);
+  const slots = [
+    document.getElementById("s1"),
+    document.getElementById("s2"),
+    document.getElementById("s3")
+  ];
+  let built = [];
+  const buildMsg = document.getElementById("build-msg");
+
+  function renderSlots() {
+    slots.forEach((s, i) => { s.textContent = built[i] ? built[i] : "_"; });
+  }
+
+  document.querySelectorAll(".letter-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (built.length >= 3) return;
+      built.push(btn.textContent);
+      renderSlots();
+    });
+  });
+
+  document.getElementById("clear-word").addEventListener("click", () => {
+    built = [];
+    renderSlots();
+    buildMsg.textContent = "Make map, hat, van, or cat.";
+  });
+
+  document.getElementById("check-word").addEventListener("click", () => {
+    const word = built.join("");
+    if (word.length < 3) {
+      buildMsg.textContent = "Pick 3 letters first.";
+      return;
+    }
+    buildMsg.textContent = allowed.has(word)
+      ? "Yes! " + word + " has the short‑a sound."
+      : "Not yet. Try map, hat, van, or cat.";
+  });
+})();
+</script>
 </body>
 </html>
