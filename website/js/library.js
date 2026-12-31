@@ -1,7 +1,12 @@
-// Loads ebooks/library.json and renders cards. Uses relative paths so the site
-// works both at <user>.github.io/ and <user>.github.io/<repo>/.
-// Each book shows its cover image when library.json has one, otherwise a navy title tile.
+// Loads ebooks/library.json and renders cards.
 (function () {
+  function thumbFor(title) {
+    var d = document.createElement("div");
+    d.className = "thumb";
+    d.textContent = title;
+    return d;
+  }
+
   function card(book) {
     var el = document.createElement("article");
     el.className = "card";
@@ -15,10 +20,11 @@
       thumb.width = 300;
       thumb.height = 400;
       thumb.loading = "lazy";
+      thumb.onerror = function () {
+        this.replaceWith(thumbFor(book.title));
+      };
     } else {
-      thumb = document.createElement("div");
-      thumb.className = "thumb";
-      thumb.textContent = book.title;
+      thumb = thumbFor(book.title);
     }
 
     var body = document.createElement("div");
@@ -29,10 +35,14 @@
 
     var meta = document.createElement("div");
     meta.className = "meta";
-    meta.textContent = (book.pages ? book.pages + " pages · " : "") + "Ages " + book.age_range + " · " + book.topic;
+    var age = book.age_label || ("Ages " + (book.age_range || ""));
+    meta.textContent =
+      (book.pages ? book.pages + " pages · " : "") +
+      age +
+      (book.topic ? " · " + book.topic : "");
 
     var p = document.createElement("p");
-    p.textContent = book.summary;
+    p.textContent = book.summary || "";
     p.style.margin = "0";
 
     var a = document.createElement("a");
@@ -55,13 +65,19 @@
       container.appendChild(empty);
       return;
     }
-    books.forEach(function (b) { container.appendChild(card(b)); });
+    books.forEach(function (b) {
+      container.appendChild(card(b));
+    });
   }
 
   fetch("ebooks/library.json")
-    .then(function (r) { return r.json(); })
+    .then(function (r) {
+      return r.json();
+    })
     .then(function (lib) {
-      var books = lib.ebooks || [];
+      var books = (lib.ebooks || []).filter(function (b) {
+        return (b.status || "published") === "published";
+      });
 
       var featured = document.getElementById("featured");
       if (featured) render(featured, books.slice(0, 3));
@@ -71,17 +87,26 @@
         render(list, books);
         document.querySelectorAll(".filters button").forEach(function (btn) {
           btn.addEventListener("click", function () {
-            document.querySelectorAll(".filters button").forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+            document.querySelectorAll(".filters button").forEach(function (b) {
+              b.setAttribute("aria-pressed", "false");
+            });
             btn.setAttribute("aria-pressed", "true");
             var cat = btn.dataset.cat;
-            render(list, cat ? books.filter(function (b) { return b.category === cat; }) : books);
+            render(
+              list,
+              cat
+                ? books.filter(function (b) {
+                    return b.category === cat;
+                  })
+                : books
+            );
           });
         });
       }
     })
     .catch(function () {
       document.querySelectorAll("#featured, #library-list").forEach(function (c) {
-        c.textContent = "The library could not be loaded right now.";
+        if (c) c.textContent = "The library could not be loaded right now.";
       });
     });
 })();

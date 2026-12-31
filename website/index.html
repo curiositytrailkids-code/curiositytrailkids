@@ -87,12 +87,7 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PR3P82N8"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
+
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -266,9 +261,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-off
     </a>
     <nav class="links" aria-label="Main">
       <a href="#books">Books</a>
-      <a href="#ages">Explore by Age</a>
-      <a href="#topics">Subjects</a>
-      <a href="#grownups">For Parents</a>
+      <a href="#library">Library</a>
+      <a href="about.html">About</a>
+      <a href="support.html">Support</a>
     </nav>
     <a class="nav-cta" href="ebooks/pip-and-the-map/Pip_and_the_Map.pdf" download>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 4v12m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg>
@@ -292,7 +287,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-off
       </div>
       <div class="hero-visual">
         <div class="hero-circle">
-          <img src="img/hero-pip.png" width="640" height="640" alt="Pip the fox holding a map and a magnifying glass" onerror="this.src='img/pip-and-the-map-cover.jpg';this.style.width='62%';this.style.borderRadius='12px'">
+          <img src="img/pip-and-the-map-cover.jpg" width="640" height="640" alt="Pip the fox on the cover of Pip and the Map" decoding="async" fetchpriority="high" style="width:62%;border-radius:12px">
         </div>
       </div>
     </section>
@@ -401,6 +396,11 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-off
       <noscript>
         <ul>
           <li><a href="ebooks/pip-and-the-map/Pip_and_the_Map.pdf">Pip and the Map (free PDF)</a></li>
+          <li><a href="ebooks/pip-and-the-big-i/Pip_and_the_Big_i.pdf">Pip and the Big i (free PDF)</a></li>
+          <li><a href="ebooks/pip-and-the-little-blue-bird/Pip_and_the_Little_Blue_Bird.pdf">Pip and the Little Blue Bird (free PDF)</a></li>
+          <li><a href="ebooks/pip-and-the-secret-of-the-whispering-woods/Pip_and_the_Secret_of_the_Whispering_Woods.pdf">Pip and the Secret of the Whispering Woods (free PDF)</a></li>
+          <li><a href="ebooks/pip-and-the-missing-star-signal/Pip_and_the_Missing_Star_Signal.pdf">Pip and the Missing Star Signal (free PDF)</a></li>
+          <li><a href="ebooks/pips-encyclopedia-of-whys-space-and-earth/Pip_s_Encyclopedia_of_Whys_Space_and_Earth.pdf">Pip's Encyclopedia of Whys: Space and Earth (free PDF)</a></li>
           <li><a href="downloads/Pip-Letter-Tracing-Workbook.pdf">Pip’s Letter Tracing Workbook (free PDF)</a></li>
         </ul>
       </noscript>
@@ -434,6 +434,10 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-off
 <footer>
   <strong>Curiosity Trail Kids</strong>
   Little Minds. Big Discoveries.<br>
+  <a href="about.html" style="color:#eedcb0">About</a> ·
+  <a href="support.html" style="color:#eedcb0">Support</a> ·
+  <a href="privacy.html" style="color:#eedcb0">Privacy</a> ·
+  <a href="library.html" style="color:#eedcb0">Library</a><br>
   © <span id="year">2026</span> Curiosity Trail Kids
 </footer>
 
@@ -461,7 +465,7 @@ const FALLBACK = [{
   age_label: "Ages 4–6",
   topic: "Short a sounds",
   summary: "A playful short-a phonics sample for early readers to enjoy with a grown-up.",
-  pages: 12,
+  pages: 11,
   pdf: "ebooks/pip-and-the-map/Pip_and_the_Map.pdf",
   cover: "img/pip-and-the-map-cover.jpg",
   type: "Phonics reader",
@@ -493,7 +497,6 @@ function thumbFor(title) {
 
 function card(b) {
   const a = el("article", "book-card");
-
   if (b.cover) {
     const i = el("img");
     i.src = b.cover;
@@ -501,9 +504,7 @@ function card(b) {
     i.loading = "lazy";
     i.width = 300;
     i.height = 400;
-    i.onerror = function () {
-      this.replaceWith(thumbFor(b.title));
-    };
+    i.onerror = function () { this.replaceWith(thumbFor(b.title)); };
     a.append(i);
   } else {
     a.append(thumbFor(b.title));
@@ -558,10 +559,7 @@ function setAge(age) {
 
 function updateAgeCounts() {
   const counts = { "3": 0, "4–6": 0, "7–9": 0, "10–13": 0 };
-  items.forEach(b => {
-    if (counts[b.age] != null) counts[b.age] += 1;
-  });
-
+  items.forEach(b => { if (counts[b.age] != null) counts[b.age] += 1; });
   document.querySelectorAll(".age[data-jump]").forEach(cardEl => {
     const age = cardEl.getAttribute("data-jump");
     const metaLeft = cardEl.querySelector(".meta span");
@@ -579,21 +577,23 @@ document.querySelectorAll("[data-jump]").forEach(a => {
 });
 
 function load(list) {
-  items = list.map(b => ({
-    slug: b.slug,
-    title: b.title,
-    age: norm(b.age_range),
-    age_label: b.age_label || ("Ages " + norm(b.age_range)),
-    topic: b.topic,
-    summary: b.summary,
-    pages: b.pages,
-    pdf: b.pdf,
-    cover: b.cover || null,
-    type: b.type || null,
-    featured: !!b.featured,
-    label: b.label || null
-  })).concat(PRINTABLES);
-
+  items = list
+    .filter(b => (b.status || "published") === "published")
+    .map(b => ({
+      slug: b.slug,
+      title: b.title,
+      age: norm(b.age_range),
+      age_label: b.age_label || ("Ages " + norm(b.age_range)),
+      topic: b.topic,
+      summary: b.summary,
+      pages: b.pages,
+      pdf: b.pdf,
+      cover: b.cover || null,
+      type: b.type || null,
+      featured: !!b.featured,
+      label: b.label || null
+    }))
+    .concat(PRINTABLES);
   render();
   updateAgeCounts();
 }
