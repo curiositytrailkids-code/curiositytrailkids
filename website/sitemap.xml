@@ -2,73 +2,113 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://curiositytrailkids-code.github.io/curiositytrailkids/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://curiositytrailkids-code.github.io/curiositytrailkids/library.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://curiositytrailkids-code.github.io/curiositytrailkids/about.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://curiositytrailkids-code.github.io/curiositytrailkids/support.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://curiositytrailkids-code.github.io/curiositytrailkids/privacy.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
+
+  <!-- Book landing pages -->
+  <url>
+    <loc>https://curiositytrailkids-code.github.io/curiositytrailkids/books/pip-and-the-map.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://curiositytrailkids-code.github.io/curiositytrailkids/books/pip-and-the-big-i.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://curiositytrailkids-code.github.io/curiositytrailkids/books/pip-and-the-little-blue-bird.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://curiositytrailkids-code.github.io/curiositytrailkids/books/pip-and-the-secret-of-the-whispering-woods.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://curiositytrailkids-code.github.io/curiositytrailkids/books/pip-and-the-missing-star-signal.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://curiositytrailkids-code.github.io/curiositytrailkids/books/pips-encyclopedia-of-whys-space-and-earth.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- PDF files -->
   <url>
     <loc>https://curiositytrailkids-code.github.io/curiositytrailkids/ebooks/pip-and-the-map/Pip_and_the_Map.pdf</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://curiositytrailkids-code.github.io/curiositytrailkids/ebooks/pip-and-the-big-i/Pip_and_the_Big_i.pdf</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://curiositytrailkids-code.github.io/curiositytrailkids/ebooks/pip-and-the-little-blue-bird/Pip_and_the_Little_Blue_Bird.pdf</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://curiositytrailkids-code.github.io/curiositytrailkids/ebooks/pip-and-the-secret-of-the-whispering-woods/Pip_and_the_Secret_of_the_Whispering_Woods.pdf</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://curiositytrailkids-code.github.io/curiositytrailkids/ebooks/pip-and-the-missing-star-signal/Pip_and_the_Missing_Star_Signal.pdf</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://curiositytrailkids-code.github.io/curiositytrailkids/ebooks/pips-encyclopedia-of-whys-space-and-earth/Pip_s_Encyclopedia_of_Whys_Space_and_Earth.pdf</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://curiositytrailkids-code.github.io/curiositytrailkids/downloads/Pip-Letter-Tracing-Workbook.pdf</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
