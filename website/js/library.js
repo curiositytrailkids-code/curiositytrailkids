@@ -52,6 +52,12 @@
     a.textContent = "Free PDF download";
 
     body.append(h3, meta, p, a);
+    if (book.slug) {
+  var more = document.createElement("a");
+  more.href = "books/" + book.slug + ".html";
+  more.textContent = "About " + book.title;
+  body.append(more);
+}
     el.append(thumb, body);
     return el;
   }
