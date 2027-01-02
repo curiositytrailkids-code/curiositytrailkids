@@ -628,6 +628,174 @@ fetch("ebooks/library.json")
   .then(l => load(l.ebooks || []))
   .catch(() => load(FALLBACK));
 </script>
-</body>
+  <script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+const PRINTABLES = [{
+  title: "Pip’s Letter Tracing Workbook",
+  age: "4–6",
+  age_label: "Ages 4–6",
+  topic: "Letter tracing",
+  summary: "Trace letters A to Z on paper or on an iPad with Pip the Fox.",
+  pages: 29,
+  pdf: "downloads/Pip-Letter-Tracing-Workbook.pdf",
+  cover: "img/pip-letter-tracing-workbook-cover.jpg",
+  label: "Download workbook",
+  type: "Workbook",
+  featured: false
+}];
+
+const FALLBACK = [{
+  slug: "pip-and-the-map",
+  title: "Pip and the Map",
+  age_range: "4-6",
+  age_label: "Ages 4–6",
+  topic: "Short a sounds",
+  summary: "A playful short-a phonics sample for early readers to enjoy with a grown-up.",
+  pages: 11,
+  pdf: "ebooks/pip-and-the-map/Pip_and_the_Map.pdf",
+  cover: "img/pip-and-the-map-cover.jpg",
+  type: "Phonics reader",
+  featured: true
+}];
+
+const AGES = {
+  "3": ["🌙", "Age 3 adventures", "First words and cosy stories"],
+  "4–6": ["🦊", "Ages 4–6 adventures", "Phonics, numbers and nature"],
+  "7–9": ["🧩", "Ages 7–9 adventures", "Puzzles, science and new journeys"],
+  "10–13": ["🏰", "Ages 10–13 adventures", "Mysteries, history and projects"]
+};
+
+let items = [];
+let current = "all";
+const grid = document.getElementById("book-grid");
+const norm = a => String(a).replace("-", "–");
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null && text !== "") e.textContent = text;
+  return e;
+}
+
+function thumbFor(title) {
+  return el("div", "thumb", title);
+}
+
+function card(b) {
+  const a = el("article", "book-card");
+  if (b.cover) {
+    const i = el("img");
+    i.src = b.cover;
+    i.alt = "Cover of " + b.title;
+    i.loading = "lazy";
+    i.width = 300;
+    i.height = 400;
+    i.onerror = function () { this.replaceWith(thumbFor(b.title)); };
+    a.append(i);
+  } else {
+    a.append(thumbFor(b.title));
+  }
+
+  const pills = el("div", "pills");
+  pills.append(el("span", "pill", b.age_label || ("Ages " + b.age)));
+  if (b.type) pills.append(el("span", "pill type", b.type));
+  if (b.featured) pills.append(el("span", "pill featured", "Featured"));
+  if (b.topic) pills.append(el("span", "pill topic", b.topic));
+  a.append(pills);
+
+  a.append(el("h3", "", b.title));
+  a.append(el("p", "sum", b.summary || b.topic || ""));
+
+  const actions = el("div", "actions-row");
+  const dl = el("a", "btn btn-dark btn-sm", b.label || "↓ Download PDF");
+  dl.href = b.pdf;
+  dl.setAttribute("download", "");
+  actions.append(dl);
+  if (b.slug) {
+    const more = el("a", "", "About " + b.title);
+    more.href = "books/" + b.slug + ".html";
+    more.style.cssText = "display:block;text-align:center;margin-top:8px";
+    actions.append(more);
+  }
+  a.append(actions);
+
+  if (b.pages) a.append(el("div", "pages", b.pages + " pages"));
+  return a;
+}
+
+function coming(age) {
+  const [e, t, d] = AGES[age];
+  const c = el("article", "coming");
+  const em = el("div", "emoji", e);
+  em.setAttribute("aria-hidden", "true");
+  c.append(em, el("strong", "", t), el("span", "", d + " are coming soon."));
+  return c;
+}
+
+function render() {
+  grid.textContent = "";
+  const shown = items.filter(b => current === "all" || b.age === current);
+  shown.forEach(b => grid.append(card(b)));
+  Object.keys(AGES)
+    .filter(a => (current === "all" || a === current) && !items.some(b => b.age === a))
+    .forEach(a => grid.append(coming(a)));
+}
+
+function setAge(age) {
+  current = age;
+  document.querySelectorAll("#age-filters button").forEach(b => {
+    b.setAttribute("aria-pressed", String(b.dataset.age === age));
+  });
+  render();
+}
+
+function updateAgeCounts() {
+  const counts = { "3": 0, "4–6": 0, "7–9": 0, "10–13": 0 };
+  items.forEach(b => { if (counts[b.age] != null) counts[b.age] += 1; });
+  document.querySelectorAll(".age[data-jump]").forEach(cardEl => {
+    const age = cardEl.getAttribute("data-jump");
+    const metaLeft = cardEl.querySelector(".meta span");
+    if (!metaLeft) return;
+    const n = counts[age] || 0;
+    metaLeft.textContent = n === 0 ? "Coming soon" : (n === 1 ? "1 book" : n + " books");
+  });
+}
+
+document.querySelectorAll("#age-filters button").forEach(b => {
+  b.addEventListener("click", () => setAge(b.dataset.age));
+});
+document.querySelectorAll("[data-jump]").forEach(a => {
+  a.addEventListener("click", () => setAge(a.dataset.jump));
+});
+
+function load(list) {
+  items = list
+    .filter(b => (b.status || "published") === "published")
+    .map(b => ({
+      slug: b.slug,
+      title: b.title,
+      age: norm(b.age_range),
+      age_label: b.age_label || ("Ages " + norm(b.age_range)),
+      topic: b.topic,
+      summary: b.summary,
+      pages: b.pages,
+      pdf: b.pdf,
+      cover: b.cover || null,
+      type: b.type || null,
+      featured: !!b.featured,
+      label: b.label || null
+    }))
+    .concat(PRINTABLES);
+  render();
+  updateAgeCounts();
+}
+
+fetch("ebooks/library.json")
+  .then(r => r.json())
+  .then(l => load(l.ebooks || []))
+  .catch(() => load(FALLBACK));
+</script>
+  </body>
 </html>
 <meta name="description" content="Free illustrated ebooks and printable workbooks for kids aged 3–13: phonics, letter tracing, mysteries and science with Pip the Fox. Download PDFs, no sign-up.">
